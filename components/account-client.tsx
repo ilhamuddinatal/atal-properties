@@ -72,8 +72,17 @@ export function FavoritesClient({ locale }: { locale: Locale }) {
 }
 
 export function ProfileClient({ locale }: { locale: Locale }) {
-  const { user, loading, signOut, demo } = useAuth(); const router = useRouter();
+  const { user, loading, signOut, demo, refreshUser } = useAuth(); const router = useRouter();
   const [mine, setMine] = useState<Property[] | null>(null);
+  const [retried, setRetried] = useState(false);
+  // If we land here looking logged out, re-check the auth session (and create
+  // a missing ap_profiles row) once before showing the logged-out view.
+  useEffect(() => {
+    if (!loading && !user && !retried) {
+      setRetried(true);
+      void refreshUser();
+    }
+  }, [loading, user, retried, refreshUser]);
   useEffect(() => {
     if (!user) return;
     const sb = getSupabase();
