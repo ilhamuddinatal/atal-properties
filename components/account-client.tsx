@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { localizeAuthError } from "@/lib/auth-errors";
 import { t } from "@/lib/i18n";
 import { useAuth } from "@/lib/store";
 import { fetchProperties, localListings } from "@/lib/data";
@@ -11,7 +12,8 @@ import type { Locale, Property, Role } from "@/lib/types";
 
 const inputCls = "min-h-14 w-full min-w-0 rounded-2xl border border-slate-300 bg-white px-4 font-semibold";
 export function AuthForm({ locale, mode }: { locale: Locale; mode: "login" | "register" }) {
-  const { signIn, signUp, demo } = useAuth(); const router = useRouter();
+  const { signIn, signUp, demo } = useAuth(); const router = useRouter(); const [resetDone, setResetDone] = useState(false);
+  useEffect(() => { setResetDone(new URLSearchParams(window.location.search).get("reset") === "1"); }, []);
   const [name, setName] = useState(""); const [email, setEmail] = useState(""); const [phone, setPhone] = useState("");
   const [password, setPassword] = useState(""); const [role, setRole] = useState<Role>("owner");
   const [err, setErr] = useState(""); const [busy, setBusy] = useState(false);
@@ -19,13 +21,14 @@ export function AuthForm({ locale, mode }: { locale: Locale; mode: "login" | "re
     e.preventDefault(); setBusy(true); setErr("");
     const error = mode === "login" ? await signIn(email, password) : await signUp(name, email, phone, password, role);
     setBusy(false);
-    if (error) setErr(error); else router.push(`/${locale}/profile`);
+    if (error) setErr(localizeAuthError(locale, error)); else router.push(`/${locale}/profile`);
   };
   return (
     <div className="mx-auto max-w-md px-4 pt-10">
       <div className="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200 sm:p-8">
         <h1 className="text-3xl font-extrabold">{mode === "login" ? t(locale, "login") : t(locale, "register")}</h1>
         <p className="mt-1 font-semibold text-brand-700">ATAL PROPERTIES — {t(locale, "tagline")}</p>
+        {resetDone && <p className="mt-4 rounded-2xl bg-green-50 p-3 font-bold text-green-800">{t(locale, "passwordChanged")}</p>}
         {demo && <p className="mt-4 rounded-2xl bg-amber-50 p-3 font-semibold text-amber-900">{t(locale, "demoAuth")}</p>}
         <form onSubmit={submit} className="mt-6 grid gap-4">
           {mode === "register" && <>
@@ -41,6 +44,7 @@ export function AuthForm({ locale, mode }: { locale: Locale; mode: "login" | "re
           <button disabled={busy} className="min-h-14 rounded-full bg-brand-600 text-lg font-extrabold text-white disabled:opacity-50">
             {busy ? t(locale, "loading") : mode === "login" ? t(locale, "login") : t(locale, "register")}</button>
         </form>
+        {mode === "login" && <p className="mt-4 text-center"><Link className="font-extrabold text-brand-700 underline" href={`/${locale}/forgot-password`}>{t(locale, "forgotPassword")}</Link></p>}
         <p className="mt-5 text-center font-semibold text-slate-600">
           {mode === "login" ? t(locale, "noAccount") : t(locale, "haveAccount")}{" "}
           <Link className="font-extrabold text-brand-700" href={`/${locale}/${mode === "login" ? "register" : "login"}`}>
@@ -110,5 +114,86 @@ export function ProfileClient({ locale }: { locale: Locale }) {
         : <p className="rounded-3xl bg-white p-10 text-center font-bold text-slate-600">{t(locale, "noResults")}</p>}
       </div>
     </div>
+  );
+}
+
+export function ForgotPasswordForm({ locale }: { locale: Locale }) {
+  const [email, setEmail] = useState(""); const [err, setErr] = useState("");
+  const [sent, setSent] = useState(false); const [busy, setBusy] = useState(false);
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault(); setBusy(true); setErr("");
+    const sb = getSupabase();
+    if (!sb) { setBusy(false); setErr(t(locale, "demoAuth")); return; }
+    const base = process.env.NEXT_PUBLIC_SITE_URL || window.location.origin;
+    const { error } = await sb.auth.resetPasswordForEmail(email.trim(), { redirectTo: `${base}/${locale}/reset-password` });
+    setBusy(false);
+    if (error) setErr(localizeAuthError(locale, error.message)); else setSent(true);
+  };
+  return (
+    <div className="mx-auto max-w-md px-4 pt-10"><div className="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200 sm:p-8">
+      <h1 className="text-3xl font-extrabold">{t(locale, "forgotTitle")}</h1>
+      <p className="mt-2 font-semibold text-slate-600">{t(locale, "forgotHelp")}</p>
+      {sent ? <p className="mt-6 rounded-2xl bg-green-50 p-4 font-bold text-green-800">{t(locale, "resetEmailSent")}</p>
+      : <form onSubmit={submit} className="mt-6 grid gap-4">
+          <label className="font-bold">{t(locale, "email")}<input required type="email" value={email} onChange={(e) => setEmail(e.target.value)} dir="ltr" className={inputCls} /></label>
+          {err && <p className="rounded-2xl bg-red-50 p-3 font-bold text-red-700">{err}</p>}
+          <button disabled={busy} className="min-h-14 rounded-full bg-brand-600 text-lg font-extrabold text-white disabled:opacity-50">{busy ? t(locale, "loading") : t(locale, "sendResetLink")}</button>
+        </form>}
+      <p className="mt-5 text-center"><Link className="font-extrabold text-brand-700" href={`/${locale}/login`}>{t(locale, "backToLogin")}</Link></p>
+    </div></div>
+  );
+}
+
+export function ResetPasswordForm({ locale }: { locale: Locale }) {
+  const router = useRouter();
+  const [ready, setReady] = useState<boolean | null>(null);
+  const [password, setPassword] = useState(""); const [confirm, setConfirm] = useState("");
+  const [err, setErr] = useState(""); const [busy, setBusy] = useState(false);
+  useEffect(() => {
+    const sb = getSupabase();
+    if (!sb) { setReady(false); return; }
+    let done = false;
+    const finish = (ok: boolean) => { if (!done) { done = true; setReady(ok); } };
+    (async () => {
+      const url = new URL(window.location.href);
+      const code = url.searchParams.get("code");
+      if (code) {
+        const { error } = await sb.auth.exchangeCodeForSession(code);
+        if (!error) return finish(true);
+      }
+      const { data } = await sb.auth.getSession();
+      if (data.session) return finish(true);
+      const { data: sub } = sb.auth.onAuthStateChange((event, session) => {
+        if ((event === "PASSWORD_RECOVERY" || event === "SIGNED_IN") && session) { sub.subscription.unsubscribe(); finish(true); }
+      });
+      setTimeout(() => { sub.subscription.unsubscribe(); finish(false); }, 4000);
+    })();
+  }, []);
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault(); setErr("");
+    if (password.length < 6) return setErr(t(locale, "passwordTooShort"));
+    if (password !== confirm) return setErr(t(locale, "passwordsNoMatch"));
+    const sb = getSupabase(); if (!sb) return setErr(t(locale, "demoAuth"));
+    setBusy(true);
+    const { error } = await sb.auth.updateUser({ password });
+    setBusy(false);
+    if (error) setErr(localizeAuthError(locale, error.message));
+    else { await sb.auth.signOut(); router.push(`/${locale}/login?reset=1`); }
+  };
+  return (
+    <div className="mx-auto max-w-md px-4 pt-10"><div className="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200 sm:p-8">
+      <h1 className="text-3xl font-extrabold">{t(locale, "forgotTitle")}</h1>
+      {ready === null && <p className="mt-6 font-bold text-slate-600">{t(locale, "loading")}</p>}
+      {ready === false && <>
+        <p className="mt-6 rounded-2xl bg-red-50 p-4 font-bold text-red-700">{t(locale, "resetLinkExpired")}</p>
+        <Link href={`/${locale}/forgot-password`} className="mt-4 block min-h-14 rounded-full bg-brand-600 py-4 text-center text-lg font-extrabold text-white">{t(locale, "sendResetLink")}</Link>
+      </>}
+      {ready === true && <form onSubmit={submit} className="mt-6 grid gap-4">
+        <label className="font-bold">{t(locale, "newPassword")}<input required type="password" minLength={6} value={password} onChange={(e) => setPassword(e.target.value)} dir="ltr" className={inputCls} /></label>
+        <label className="font-bold">{t(locale, "confirmPassword")}<input required type="password" minLength={6} value={confirm} onChange={(e) => setConfirm(e.target.value)} dir="ltr" className={inputCls} /></label>
+        {err && <p className="rounded-2xl bg-red-50 p-3 font-bold text-red-700">{err}</p>}
+        <button disabled={busy} className="min-h-14 rounded-full bg-brand-600 text-lg font-extrabold text-white disabled:opacity-50">{busy ? t(locale, "loading") : t(locale, "saveNewPassword")}</button>
+      </form>}
+    </div></div>
   );
 }
