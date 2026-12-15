@@ -36,3 +36,5 @@ presented as real listings.
 ## Phase 2/3 (not in MVP, by design)
 In-app chat, OTP, map search, reviews, saved searches, comparison, featured/ads,
 subscriptions, payments (manual HesabPay first), Dari.
+
+Live: https://atal-properties.vercel.app
