@@ -29,6 +29,13 @@ export interface Property {
   facilities: string[];
   images: string[];
   video_url?: string;
+  tour_url?: string;
+  floor_plan_url?: string;
+  latitude?: number | null;
+  longitude?: number | null;
+  is_featured?: boolean;
+  featured_until?: string | null;
+  expires_at?: string | null;
   province_en: string;
   province_ps: string;
   district_en: string;
@@ -56,7 +63,22 @@ export interface Profile {
   role: Role;
   verified?: boolean;
   created_at?: string;
+  avatar_url?: string;
+  company_name?: string;
+  bio?: string;
+  agency_name?: string;
+  license_no?: string;
+  service_areas?: string[];
+  suspended?: boolean;
 }
 
 export const FACILITIES = ["electricity","water","gas","internet","heating","ac","parking","security","elevator","generator","solar","garden","balcony","furniture","kitchen","storage"] as const;
 export const PROPERTY_TYPES: PropertyType[] = ["house","apartment","villa","shop","office","land","warehouse","commercial","farm","guesthouse","other"];
+
+export interface Conversation { id: string; property_id?: string | null; buyer_id: string; owner_id: string; property_title?: string; last_message?: string; last_at?: string; created_at: string }
+export interface ChatMessage { id: string; conversation_id: string; sender_id: string; body: string; read_at?: string | null; created_at: string }
+export interface AppNotification { id: string; user_id: string; type: string; title_ps: string; title_en: string; body_ps?: string; body_en?: string; link?: string; is_read: boolean; created_at: string }
+export interface Review { id: string; reviewer_id: string; target_id: string; property_id?: string | null; rating: number; comment_ps?: string; comment_en?: string; reviewer_name?: string; created_at: string }
+export interface SavedSearch { id: string; user_id?: string; name: string; criteria: Record<string, string>; created_at: string }
+export interface BlogPost { id: string; slug: string; title_ps: string; title_en: string; excerpt_ps?: string; excerpt_en?: string; body_ps: string; body_en: string; cover_url?: string; published: boolean; created_at: string }
+export interface PriceHistory { id: string; property_id: string; old_price: number; new_price: number; currency: string; created_at: string }

@@ -6,6 +6,9 @@ import { t, type DictKey } from "@/lib/i18n";
 import { provinces, districtsOf, provinceByEn } from "@/lib/locations";
 import { getSupabase, supabaseConfigured } from "@/lib/supabase";
 import { saveLocalListing } from "@/lib/data";
+import { L, compressImage } from "@/lib/platform";
+import dynamic from "next/dynamic";
+const MapView = dynamic(() => import("./map-view").then((m) => m.MapView), { ssr: false, loading: () => <div className="h-[300px] animate-pulse rounded-3xl bg-slate-100" /> });
 import { useAuth } from "@/lib/store";
 import { PropertyCard } from "./property-card";
 import { FACILITIES, PROPERTY_TYPES, type Locale, type Property } from "@/lib/types";
@@ -16,8 +19,8 @@ interface Form { [key: string]: string | string[]; facilities: string[]; images:
   price: string; currency: string; rent_period: string; bedrooms: string; bathrooms: string; kitchens: string;
   living_rooms: string; floors: string; area_m2: string; land_area_m2: string; year_built: string; furnished: string;
   province_en: string; district_en: string; area: string; address: string; contact_name: string; contact_phone: string;
-  contact_whatsapp: string; video_url: string; }
-const empty: Form = { listing_type: "rent", property_type: "house", title_ps: "", title_en: "", description_ps: "", description_en: "", price: "", currency: "AFN", rent_period: "month", bedrooms: "3", bathrooms: "1", kitchens: "1", living_rooms: "1", floors: "1", area_m2: "", land_area_m2: "", year_built: "", furnished: "", province_en: "Kabul", district_en: "Kabul", area: "", address: "", contact_name: "", contact_phone: "", contact_whatsapp: "", video_url: "", facilities: [], images: [] };
+  contact_whatsapp: string; video_url: string; tour_url: string; floor_plan_url: string; latitude: string; longitude: string; }
+const empty: Form = { listing_type: "rent", property_type: "house", title_ps: "", title_en: "", description_ps: "", description_en: "", price: "", currency: "AFN", rent_period: "month", bedrooms: "3", bathrooms: "1", kitchens: "1", living_rooms: "1", floors: "1", area_m2: "", land_area_m2: "", year_built: "", furnished: "", province_en: "Kabul", district_en: "Kabul", area: "", address: "", contact_name: "", contact_phone: "", contact_whatsapp: "", video_url: "", tour_url: "", floor_plan_url: "", latitude: "", longitude: "", facilities: [], images: [] };
 
 export function AddClient({ locale }: { locale: Locale }) {
   const { user } = useAuth();
@@ -41,6 +44,9 @@ export function AddClient({ locale }: { locale: Locale }) {
     living_rooms: Number(f.living_rooms) || 0, floors: Number(f.floors) || 0, area_m2: Number(f.area_m2) || 0,
     land_area_m2: Number(f.land_area_m2) || undefined, year_built: Number(f.year_built) || undefined,
     furnished: f.furnished === "yes", facilities: f.facilities, images: f.images, video_url: f.video_url || undefined,
+    tour_url: f.tour_url || undefined, floor_plan_url: f.floor_plan_url || undefined,
+    latitude: f.latitude ? Number(f.latitude) : null, longitude: f.longitude ? Number(f.longitude) : null,
+    expires_at: new Date(Date.now() + 60 * 86400_000).toISOString(),
     province_en: f.province_en, province_ps: prov?.name_ps ?? f.province_en, district_en: f.district_en,
     district_ps: dist?.name_ps ?? f.district_en, area: f.area, address: f.address,
     contact_name: f.contact_name, contact_phone: f.contact_phone, contact_whatsapp: f.contact_whatsapp || f.contact_phone,
@@ -53,8 +59,12 @@ export function AddClient({ locale }: { locale: Locale }) {
     const sb = getSupabase();
     if (sb && user && !user.id.startsWith("demo")) {
       const { id: _id, images, is_sample: _s, ...row } = p;
-      const { data, error } = await sb.from("ap_properties").insert(row).select("id").single();
-      if (error) { setMsg(`${t(locale, "error")} (${error.message})`); setBusy(false); return; }
+      let { data, error } = await sb.from("ap_properties").insert(row).select("id").single();
+      if (error && /tour_url|floor_plan_url|is_featured|featured_until/.test(error.message)) {
+        const { tour_url: _t, floor_plan_url: _f, is_featured: _i, featured_until: _u, ...legacy } = row as Record<string, unknown>;
+        ({ data, error } = await sb.from("ap_properties").insert(legacy).select("id").single());
+      }
+      if (error || !data) { setMsg(`${t(locale, "error")} (${error?.message ?? ""})`); setBusy(false); return; }
       if (images.length) await sb.from("ap_property_images").insert(images.map((url, i) => ({ property_id: data.id, url, sort_order: i })));
     } else {
       saveLocalListing(p);
@@ -64,7 +74,8 @@ export function AddClient({ locale }: { locale: Locale }) {
   const onFiles = async (files: FileList | null) => {
     if (!files) return;
     const sb = getSupabase();
-    for (const file of Array.from(files).slice(0, 10)) {
+    for (const rawFile of Array.from(files).slice(0, 10)) {
+      const file = await compressImage(rawFile);
       if (sb && user && !user.id.startsWith("demo")) {
         const path = `${user.id}/${Date.now()}-${file.name.replace(/[^\w.-]/g, "_")}`;
         const { error } = await sb.storage.from("ap-media").upload(path, file);
@@ -139,6 +150,8 @@ export function AddClient({ locale }: { locale: Locale }) {
             ))}
           </div>
           <label className="font-bold">Video URL<input value={f.video_url} onChange={(e) => set("video_url", e.target.value)} dir="ltr" className={inputCls} placeholder="https://youtube.com/…" /></label>
+          <label className="font-bold">{L(locale, "مجازي لیدنه 360° لینک", "Virtual tour 360° link")}<input value={f.tour_url} onChange={(e) => set("tour_url", e.target.value)} dir="ltr" className={inputCls} placeholder="https://…" /></label>
+          <label className="font-bold">{L(locale, "د کور نقشې عکس لینک", "Floor plan image link")}<input value={f.floor_plan_url} onChange={(e) => set("floor_plan_url", e.target.value)} dir="ltr" className={inputCls} placeholder="https://…" /></label>
         </div>}
         {step === 4 && <div className="grid gap-4">
           <label className="font-bold">{t(locale, "province")}<select value={f.province_en} onChange={(e) => { set("province_en", e.target.value); const d = districtsOf(e.target.value)[0]; if (d) set("district_en", d.name_en); }} className={inputCls}>
@@ -147,6 +160,19 @@ export function AddClient({ locale }: { locale: Locale }) {
             {districtsOf(f.province_en).map((d) => <option key={d.name_en} value={d.name_en}>{locale === "ps" ? d.name_ps : d.name_en}</option>)}</select></label>
           <label className="font-bold">{t(locale, "areaName")}<input value={f.area} onChange={(e) => set("area", e.target.value)} className={inputCls} placeholder={locale === "ps" ? "خیرخانه" : "Khair Khana"} /></label>
           <label className="font-bold">{t(locale, "address")}<input value={f.address} onChange={(e) => set("address", e.target.value)} className={inputCls} /></label>
+          <div>
+            <p className="mb-2 font-bold">{L(locale, "په نقشه کې ځای وټاکه (په نقشه کېکاږه)", "Pin the location (tap the map)")}</p>
+            <MapView locale={locale} items={[]} height={300}
+              pickCoords={f.latitude && f.longitude ? [Number(f.latitude), Number(f.longitude)] : null}
+              onPick={(lat, lng) => { set("latitude", lat.toFixed(6)); set("longitude", lng.toFixed(6)); }} />
+            <div className="mt-2 flex flex-wrap items-center gap-2">
+              <button type="button" onClick={() => navigator.geolocation?.getCurrentPosition(
+                (pos) => { set("latitude", pos.coords.latitude.toFixed(6)); set("longitude", pos.coords.longitude.toFixed(6)); },
+                () => setMsg(L(locale, "ځای ونه موندل شو. په نقشه کېکاږه.", "Location not found. Tap the map.")))}
+                className="min-h-12 rounded-full bg-brand-600 px-5 font-extrabold text-white">{L(locale, "زما اوسنی ځای", "Use my location")}</button>
+              {f.latitude && <span className="font-bold text-emerald-700" dir="ltr">📍 {f.latitude}, {f.longitude}</span>}
+            </div>
+          </div>
         </div>}
         {step === 5 && <div className="grid gap-4">
           <label className="font-bold">{t(locale, "contactName")}<input value={f.contact_name} onChange={(e) => set("contact_name", e.target.value)} className={inputCls} /></label>

@@ -1,6 +1,23 @@
 "use client";
 import { useEffect, useState } from "react";
-import { BedDouble, Bath, Ruler, MapPin, Heart, BadgeCheck, Eye, Phone, MessageCircle, Share2, Flag, Check, ChevronLeft, ChevronRight, ShieldCheck } from "lucide-react";
+import Link from "next/link";
+import dynamic from "next/dynamic";
+import { useRouter } from "next/navigation";
+import { BedDouble, Bath, Ruler, MapPin, Heart, BadgeCheck, Eye, Phone, MessageCircle, Share2, Flag, Check, ChevronLeft, ChevronRight, ShieldCheck, MessagesSquare, Calculator, PlayCircle, Box, DraftingCompass, TrendingDown } from "lucide-react";
+import { L, fetchPriceHistory, isRealId, recordRecent } from "@/lib/platform";
+import { fetchProperties } from "@/lib/data";
+import { startConversation } from "./chat-client";
+import { ReviewsSection } from "./reviews";
+import { PropertyCard } from "./property-card";
+import type { PriceHistory } from "@/lib/types";
+const MapView = dynamic(() => import("./map-view").then((m) => m.MapView), { ssr: false, loading: () => <div className="h-[320px] animate-pulse rounded-3xl bg-white" /> });
+function videoEmbed(url: string): string | null {
+  const yt = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/)|youtu\.be\/)([\w-]{6,})/);
+  if (yt) return `https://www.youtube.com/embed/${yt[1]}`;
+  const vm = url.match(/vimeo\.com\/(\d+)/);
+  if (vm) return `https://player.vimeo.com/video/${vm[1]}`;
+  return null;
+}
 import { t, type DictKey } from "@/lib/i18n";
 import { fetchProperty, fmtPrice, incrementViews, extraViews } from "@/lib/data";
 import { getSupabase, supabaseConfigured } from "@/lib/supabase";
@@ -12,8 +29,19 @@ export function DetailClient({ locale, id }: { locale: Locale; id: string }) {
   const [idx, setIdx] = useState(0); const [copied, setCopied] = useState(false);
   const [reportOpen, setReportOpen] = useState(false); const [reason, setReason] = useState("fake");
   const [reportMsg, setReportMsg] = useState(""); const [sent, setSent] = useState(false);
-  const { favorites, toggleFavorite } = useAuth();
-  useEffect(() => { fetchProperty(id).then((r) => { setP(r); if (r) void incrementViews(r.id); }); }, [id]);
+  const { favorites, toggleFavorite, user } = useAuth();
+  const router = useRouter();
+  const [similar, setSimilar] = useState<Property[]>([]);
+  const [history, setHistory] = useState<PriceHistory[]>([]);
+  const [chatBusy, setChatBusy] = useState(false);
+  useEffect(() => { fetchProperty(id).then((r) => { setP(r); if (r) { void incrementViews(r.id); recordRecent(r.id); } }); }, [id]);
+  useEffect(() => {
+    if (!p) return;
+    fetchProperties().then(({ items }) => setSimilar(items
+      .filter((x) => x.id !== p.id && (x.province_en === p.province_en || x.property_type === p.property_type))
+      .slice(0, 3)));
+    fetchPriceHistory(p.id).then(setHistory);
+  }, [p]);
   if (p === undefined) return <div className="mx-auto max-w-5xl px-4 pt-8"><div className="aspect-[16/10] animate-pulse rounded-3xl bg-slate-200" /><div className="mt-5 h-8 w-2/3 animate-pulse rounded bg-slate-200" /></div>;
   if (!p) return <div className="mx-auto max-w-3xl px-4 pt-16 text-center"><p className="text-xl font-bold">{t(locale, "noResults")}</p></div>;
   const title = locale === "ps" ? p.title_ps || p.title_en : p.title_en || p.title_ps;
@@ -61,7 +89,16 @@ export function DetailClient({ locale, id }: { locale: Locale; id: string }) {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={src} alt="" className="h-20 w-28 object-cover" />
         </button>))}</div>}
-      {p.video_url && <a href={p.video_url} target="_blank" rel="noreferrer" className="mt-3 inline-block font-bold text-brand-700">▶ Video</a>}
+      {p.video_url && (videoEmbed(p.video_url)
+        ? <div className="mt-4 overflow-hidden rounded-3xl bg-black"><iframe src={videoEmbed(p.video_url)!} title="Video" className="aspect-video w-full" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowFullScreen /></div>
+        : <a href={p.video_url} target="_blank" rel="noreferrer" className="mt-3 flex items-center gap-2 font-extrabold text-brand-700"><PlayCircle />{L(locale, "ویډیو وګوره", "Watch video")}</a>)}
+      <div className="mt-3 flex flex-wrap gap-2">
+        {p.tour_url && <a href={p.tour_url} target="_blank" rel="noreferrer" className="flex min-h-12 items-center gap-2 rounded-full bg-brand-900 px-5 font-extrabold text-white"><Box size={19} />{L(locale, "مجازي لیدنه (360°)", "Virtual tour (360°)")}</a>}
+        {p.floor_plan_url && <a href={p.floor_plan_url} target="_blank" rel="noreferrer" className="flex min-h-12 items-center gap-2 rounded-full bg-white px-5 font-extrabold text-brand-700 ring-1 ring-slate-300"><DraftingCompass size={19} />{L(locale, "د کور نقشه", "Floor plan")}</a>}
+      </div>
+      {p.floor_plan_url && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={p.floor_plan_url} alt={L(locale, "د کور نقشه", "Floor plan")} className="mt-3 max-h-96 w-full rounded-3xl bg-white object-contain ring-1 ring-slate-200" />)}
 
       <div className="mt-6 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
         <div className="min-w-0">
@@ -92,7 +129,23 @@ export function DetailClient({ locale, id }: { locale: Locale; id: string }) {
             </div>
             <h3 className="mt-6 text-lg font-extrabold">{t(locale, "location")}</h3>
             <p className="mt-1 font-semibold text-slate-600">{place}{p.address ? ` — ${p.address}` : ""}</p>
+            <div className="mt-3"><MapView locale={locale} items={[p]} height={320} /></div>
+            {!p.latitude && <p className="mt-2 text-sm font-semibold text-slate-400">{L(locale, "نقشه د سیمې اټکلي ځای ښيي.", "Map shows the approximate area.")}</p>}
           </section>
+          {history.length > 0 && <section className="mt-5 rounded-3xl bg-white p-5 ring-1 ring-slate-200 sm:p-6">
+            <h2 className="flex items-center gap-2 text-xl font-extrabold"><TrendingDown className="text-brand-600" />{L(locale, "د بیې تاریخ", "Price history")}</h2>
+            <ul className="mt-3 grid gap-2">
+              {history.map((h) => <li key={h.id} className="flex flex-wrap justify-between gap-2 rounded-2xl bg-slate-50 px-4 py-3 font-bold">
+                <span>{new Date(h.created_at).toLocaleDateString(locale === "ps" ? "fa-AF" : "en-GB")}</span>
+                <span className={h.new_price < h.old_price ? "text-emerald-600" : "text-red-600"}>
+                  {h.old_price.toLocaleString()} → {h.new_price.toLocaleString()} {h.currency}</span></li>)}
+            </ul>
+          </section>}
+          <ReviewsSection locale={locale} targetId={p.owner_id} targetName={p.contact_name} propertyId={p.id} />
+          {similar.length > 0 && <section className="mt-8">
+            <h2 className="mb-4 text-2xl font-extrabold">{L(locale, "ورته ملکونه", "Similar properties")}</h2>
+            <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">{similar.map((x) => <PropertyCard key={x.id} p={x} locale={locale} />)}</div>
+          </section>}
         </div>
 
         <aside className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200 lg:sticky lg:top-24">
@@ -100,6 +153,19 @@ export function DetailClient({ locale, id }: { locale: Locale; id: string }) {
           <p className="mt-1 flex items-center gap-2 text-lg font-extrabold">{p.contact_name}{p.verified && <BadgeCheck className="text-emerald-600" />}</p>
           <a href={`tel:${p.contact_phone}`} className="mt-4 flex min-h-14 items-center justify-center gap-2 rounded-2xl bg-brand-600 text-lg font-extrabold text-white"><Phone />{t(locale, "call")}</a>
           <a href={wa} target="_blank" rel="noreferrer" className="mt-2 flex min-h-14 items-center justify-center gap-2 rounded-2xl bg-emerald-600 text-lg font-extrabold text-white"><MessageCircle />{t(locale, "whatsapp")}</a>
+          {isRealId(p.owner_id) && user?.id !== p.owner_id && (
+            <button disabled={chatBusy} onClick={async () => {
+              if (!user) { router.push(`/${locale}/login`); return; }
+              setChatBusy(true);
+              const convId = await startConversation(user.id, p.owner_id!, p.id, title);
+              setChatBusy(false);
+              if (convId) router.push(`/${locale}/messages/${convId}`);
+              else window.open(wa, "_blank");
+            }} className="mt-2 flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl bg-brand-900 text-lg font-extrabold text-white disabled:opacity-50">
+              <MessagesSquare />{L(locale, "پیغام ولېږه", "Send message")}</button>
+          )}
+          <Link href={`/${locale}/calculator`} className="mt-2 flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-brand-50 font-extrabold text-brand-800">
+            <Calculator size={19} />{L(locale, "میاشتنی قسط حساب کړه", "Calculate monthly installment")}</Link>
           <div className="mt-2 grid grid-cols-2 gap-2">
             <button onClick={() => toggleFavorite(p.id)} className="flex min-h-12 items-center justify-center gap-1.5 rounded-2xl bg-slate-100 font-extrabold">
               <Heart size={19} className={favorites.includes(p.id) ? "fill-red-500 text-red-500" : ""} />{favorites.includes(p.id) ? t(locale, "saved") : t(locale, "save")}

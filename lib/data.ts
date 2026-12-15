@@ -36,7 +36,13 @@ export async function fetchProperties(): Promise<{ items: Property[]; usingSampl
         const { data: imgs } = await sb.from("ap_property_images").select("property_id,url,sort_order").in("property_id", ids).order("sort_order");
         const byId = new Map<string, string[]>();
         (imgs ?? []).forEach((i) => { const a = byId.get(i.property_id) ?? []; a.push(i.url); byId.set(i.property_id, a); });
-        return { items: data.map((r) => normalize({ ...r, images: byId.get(r.id as string) ?? [] })), usingSample: false };
+        const now = Date.now();
+        const items = data.map((r) => normalize({ ...r, images: byId.get(r.id as string) ?? [] }))
+          .filter((p) => !p.expires_at || new Date(p.expires_at).getTime() > now);
+        // Featured (not expired) first, then newest.
+        const feat = (p: Property) => (p.featured || p.is_featured) && (!p.featured_until || new Date(p.featured_until).getTime() > now);
+        items.sort((a, b) => Number(feat(b)) - Number(feat(a)) || b.created_at.localeCompare(a.created_at));
+        if (items.length) return { items, usingSample: false };
       }
     } catch { /* fall through to samples */ }
   }

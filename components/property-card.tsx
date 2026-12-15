@@ -1,6 +1,8 @@
 "use client";
 import Link from "next/link";
-import { BedDouble, Bath, Ruler, MapPin, Heart, BadgeCheck, Eye, Star } from "lucide-react";
+import { useEffect, useState } from "react";
+import { BedDouble, Bath, Ruler, MapPin, Heart, BadgeCheck, Eye, Star, GitCompareArrows } from "lucide-react";
+import { L, compareIds, toggleCompare } from "@/lib/platform";
 import { t } from "@/lib/i18n";
 import { fmtPrice, extraViews } from "@/lib/data";
 import { useAuth } from "@/lib/store";
@@ -9,6 +11,12 @@ import type { Locale, Property } from "@/lib/types";
 export function PropertyCard({ p, locale }: { p: Property; locale: Locale }) {
   const { favorites, toggleFavorite } = useAuth();
   const fav = favorites.includes(p.id);
+  const [inCompare, setInCompare] = useState(false);
+  useEffect(() => {
+    const sync = () => setInCompare(compareIds().includes(p.id));
+    sync(); window.addEventListener("ap-compare", sync);
+    return () => window.removeEventListener("ap-compare", sync);
+  }, [p.id]);
   const title = locale === "ps" ? p.title_ps || p.title_en : p.title_en || p.title_ps;
   const place = locale === "ps" ? `${p.area}، ${p.district_ps}، ${p.province_ps}` : `${p.area}, ${p.district_en}, ${p.province_en}`;
   return (
@@ -22,7 +30,11 @@ export function PropertyCard({ p, locale }: { p: Property; locale: Locale }) {
           {p.listing_type === "rent" ? t(locale, "forRent") : t(locale, "forSale")}
         </span>
         {p.is_sample && <span className="absolute bottom-3 start-3 rounded-full bg-amber-400 px-3 py-1 text-sm font-extrabold text-amber-950">{t(locale, "sample")}</span>}
-        {p.featured && <span className="absolute bottom-3 end-3 flex items-center gap-1 rounded-full bg-slate-900/80 px-2.5 py-1 text-sm font-bold text-amber-300"><Star size={15} />{t(locale, "featuredBadge")}</span>}
+        {(p.featured || p.is_featured) && <span className="absolute bottom-3 end-3 flex items-center gap-1 rounded-full bg-slate-900/80 px-2.5 py-1 text-sm font-bold text-amber-300"><Star size={15} />{t(locale, "featuredBadge")}</span>}
+        <button aria-label={L(locale, "پرتله کړه", "Compare")} title={L(locale, "پرتله کړه", "Compare")} onClick={() => toggleCompare(p.id)}
+          className={`absolute end-3 top-16 grid size-11 place-items-center rounded-full shadow ${inCompare ? "bg-brand-600 text-white" : "bg-white/95 text-slate-600"}`}>
+          <GitCompareArrows size={20} />
+        </button>
         <button aria-label={t(locale, "save")} onClick={() => toggleFavorite(p.id)}
           className="absolute end-3 top-3 grid size-11 place-items-center rounded-full bg-white/95 shadow">
           <Heart size={20} className={fav ? "fill-red-500 text-red-500" : "text-slate-600"} />

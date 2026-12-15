@@ -1,0 +1,3 @@
+insert into public.ap_blog_posts (slug, title_ps, title_en, excerpt_ps, excerpt_en, body_ps, body_en, published) values
+('sell-property-faster','خپل ملک څنګه ژر وپلورو؟','How to sell your property faster','ښه عکسونه، سمه بیه او روښانه معلومات پلور چټکوي.','Good photos, fair price and clear details sell faster.','په ورځ کې روښانه عکسونه واخلئ، ټولې کوټې وښایاست. بیه د سیمې له نورو ملکونو سره پرتله کړئ او واقعي یې وټاکئ. په اعلان کې مساحت، کوټې، اسانتیاوې او دقیق ځای ولیکئ. په ATAL PROPERTIES کې خپل ملک وړیا اضافه کړئ.','Take bright daytime photos of every room. Compare your price with similar properties nearby and keep it realistic. List area, rooms, facilities and exact location. Add your property free on ATAL PROPERTIES.',true)
+on conflict (slug) do nothing;

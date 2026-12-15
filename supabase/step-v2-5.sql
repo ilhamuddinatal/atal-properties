@@ -1,0 +1,11 @@
+drop policy if exists "ap price hist public read" on public.ap_price_history;
+create policy "ap price hist public read" on public.ap_price_history for select using (true);
+grant select, insert, update, delete on public.ap_conversations, public.ap_messages,
+  public.ap_notifications, public.ap_saved_searches to authenticated;
+grant select on public.ap_reviews, public.ap_blog_posts, public.ap_price_history to anon, authenticated;
+grant insert, delete on public.ap_reviews to authenticated;
+grant insert, update, delete on public.ap_blog_posts to authenticated;
+insert into public.ap_blog_posts (slug, title_ps, title_en, excerpt_ps, excerpt_en, body_ps, body_en, published) values
+('how-to-rent-house-afghanistan','په افغانستان کې کور څنګه په کرایه ونیسو؟','How to rent a house in Afghanistan','د کرایې کور موندلو، کتلو او تړون مهم ګامونه.','Key steps to find, inspect and agree on a rental home.','لومړی خپله بودیجه او سیمه وټاکئ. کور په خپلو سترګو وګورئ: اوبه، برېښنا، ګرمول او امنیت وڅېړئ. له خاوند سره په لیکلي ډول تړون وکړئ: کرایه، موده، پیشکي او د ترمیم مسؤلیت پکې ولیکئ. هېڅکله له نامعلوم کس سره له کتلو مخکې پیسې مه لېږئ.','First set your budget and area. Visit the house yourself: check water, electricity, heating and security. Make a written agreement with the owner covering rent, duration, deposit and who pays for repairs. Never send money to a stranger before seeing the property.',true) on conflict (slug) do nothing;
+insert into public.ap_blog_posts (slug, title_ps, title_en, excerpt_ps, excerpt_en, body_ps, body_en, published) values
+('buying-land-checklist','د ځمکې اخیستلو مخکې دا وګورئ','Checklist before buying land','قباله، حدود، لاره او اوبه — د ځمکې اخیستلو مهم ټکي.','Deed, boundaries, road access and water — what to verify.','د ځمکې قباله او اسناد وګورئ او په محکمه یا ښاروالۍ کې یې تایید کړئ. حدود په خپله اندازه کړئ، لارې او اوبو ته لاسرسی وڅېړئ، او له ګاونډیانو پوښتنه وکړئ چې ځمکه شخړه نه لري. پیسې یوازې له اسنادو له تایید وروسته ورکړئ.','Check the land deed and documents and verify them at the court or municipality. Measure the boundaries yourself, confirm road and water access, and ask neighbours whether the land has any dispute. Pay only after the documents are verified.',true) on conflict (slug) do nothing;

@@ -1,7 +1,12 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { Search, SlidersHorizontal } from "lucide-react";
+import Link from "next/link";
+import dynamic from "next/dynamic";
+import { Search, SlidersHorizontal, Map as MapIcon, LayoutGrid, BellPlus, GitCompareArrows } from "lucide-react";
+import { L, compareIds, saveSearch } from "@/lib/platform";
+import { useAuth } from "@/lib/store";
+const MapView = dynamic(() => import("./map-view").then((m) => m.MapView), { ssr: false, loading: () => <div className="h-[420px] animate-pulse rounded-3xl bg-white" /> });
 import { t, type DictKey } from "@/lib/i18n";
 import { provinces, districtsOf } from "@/lib/locations";
 import { fetchProperties } from "@/lib/data";
@@ -18,6 +23,20 @@ export function ListingsClient({ locale }: { locale: Locale }) {
   const [beds, setBeds] = useState(""); const [baths, setBaths] = useState("");
   const [furnished, setFurnished] = useState(false); const [verified, setVerified] = useState(false);
   const [sort, setSort] = useState("newest"); const [shown, setShown] = useState(9); const [open, setOpen] = useState(false);
+  const [view, setView] = useState<"list" | "map">("list"); const [savedMsg, setSavedMsg] = useState("");
+  const [compareCount, setCompareCount] = useState(0);
+  const { user } = useAuth();
+  useEffect(() => {
+    const sync = () => setCompareCount(compareIds().length);
+    sync(); window.addEventListener("ap-compare", sync);
+    return () => window.removeEventListener("ap-compare", sync);
+  }, []);
+  const doSaveSearch = async () => {
+    const criteria: Record<string, string> = { q, listing, type, province, district, min, max, beds };
+    const name = [q, type, province, listing].filter(Boolean).join(" · ") || L(locale, "زما لټون", "My search");
+    await saveSearch(user?.id, name, criteria);
+    setSavedMsg(L(locale, "لټون Save شو. نوی سم ملک راشي، خبر به شې.", "Search saved. We will notify you about new matches."));
+  };
   useEffect(() => { fetchProperties().then((r) => { setItems(r.items); setSample(r.usingSample); }); }, []);
   const filtered = useMemo(() => {
     let out = [...(items ?? [])];
@@ -93,12 +112,20 @@ export function ListingsClient({ locale }: { locale: Locale }) {
         <section className="min-w-0">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <p className="font-bold text-slate-600">{items ? `${filtered.length} ${t(locale, "results")}` : t(locale, "loading")}</p>
+            <span className="flex gap-2">
+              <button onClick={() => setView(view === "map" ? "list" : "map")} className="flex min-h-12 items-center gap-2 rounded-2xl bg-brand-600 px-4 font-extrabold text-white">
+                {view === "map" ? <LayoutGrid size={18} /> : <MapIcon size={18} />}{view === "map" ? L(locale, "لیست", "List") : L(locale, "نقشه", "Map")}</button>
+              <button onClick={doSaveSearch} className="flex min-h-12 items-center gap-2 rounded-2xl bg-white px-4 font-extrabold text-brand-700 ring-1 ring-slate-300">
+                <BellPlus size={18} />{L(locale, "لټون Save کړه", "Save search")}</button>
+            </span>
             <label className="flex items-center gap-2 font-bold">{t(locale, "sort")}
               <select value={sort} onChange={(e) => setSort(e.target.value)} className="min-h-12 rounded-2xl border border-slate-300 bg-white px-3 font-semibold">
                 <option value="newest">{t(locale, "newest")}</option><option value="priceLow">{t(locale, "priceLow")}</option>
                 <option value="priceHigh">{t(locale, "priceHigh")}</option><option value="mostViewed">{t(locale, "mostViewed")}</option>
               </select></label>
           </div>
+          {savedMsg && <p className="mb-4 rounded-2xl bg-emerald-50 p-3 font-bold text-emerald-900">{savedMsg}</p>}
+          {view === "map" && items && filtered.length > 0 && <div className="mb-5"><MapView locale={locale} items={filtered.slice(0, 100)} height={480} /></div>}
           {!items ? <SkeletonCards /> : filtered.length === 0
             ? <div className="rounded-3xl bg-white p-10 text-center"><p className="text-lg font-bold text-slate-600">{t(locale, "noResults")}</p>
                 <button onClick={clear} className="mt-4 min-h-12 rounded-full bg-brand-600 px-6 font-extrabold text-white">{t(locale, "clear")}</button></div>
@@ -108,6 +135,11 @@ export function ListingsClient({ locale }: { locale: Locale }) {
               </>}
         </section>
       </div>
+      {compareCount > 0 && (
+        <Link href={`/${locale}/compare`} className="fixed bottom-20 start-1/2 z-40 flex min-h-14 -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-brand-900 px-6 text-lg font-extrabold text-white shadow-2xl rtl:translate-x-1/2 md:bottom-6">
+          <GitCompareArrows />{L(locale, "پرتله کړه", "Compare")} ({compareCount})
+        </Link>
+      )}
     </div>
   );
 }
