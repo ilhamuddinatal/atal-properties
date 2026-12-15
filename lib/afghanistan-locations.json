@@ -1,0 +1,2124 @@
+{
+  "country": "Afghanistan",
+  "country_ps": "افغانستان",
+  "province_count": 34,
+  "district_count_total": 403,
+  "note": "Seed data. District counts vary by source/year (approx. 378-401 nationally; new/temporary districts exist). Verify Pashto spellings and district status before production; locations must be admin-editable in DB, never hard-coded in frontend.",
+  "provinces": [
+    {
+      "name_en": "Badakhshan",
+      "name_ps": "بدخشان",
+      "capital_en": "Fayzabad",
+      "capital_ps": "فیض‌آباد",
+      "region": "North-East",
+      "district_count": 28,
+      "districts": [
+        {
+          "name_en": "Arghanj Khwa",
+          "name_ps": "ارغنج‌خوا"
+        },
+        {
+          "name_en": "Argo",
+          "name_ps": "ارګو"
+        },
+        {
+          "name_en": "Baharak",
+          "name_ps": "بهارک"
+        },
+        {
+          "name_en": "Darayim",
+          "name_ps": "درایم"
+        },
+        {
+          "name_en": "Fayzabad",
+          "name_ps": "فیض‌آباد"
+        },
+        {
+          "name_en": "Ishkashim",
+          "name_ps": "اشکاشم"
+        },
+        {
+          "name_en": "Jurm",
+          "name_ps": "جرم"
+        },
+        {
+          "name_en": "Khash",
+          "name_ps": "خاش"
+        },
+        {
+          "name_en": "Khwahan",
+          "name_ps": "خواهان"
+        },
+        {
+          "name_en": "Kishim",
+          "name_ps": "کشم"
+        },
+        {
+          "name_en": "Kohistan",
+          "name_ps": "کوهستان"
+        },
+        {
+          "name_en": "Kuf Ab",
+          "name_ps": "کوف‌آب"
+        },
+        {
+          "name_en": "Keran wa Menjan",
+          "name_ps": "کران و منجان"
+        },
+        {
+          "name_en": "Maimay",
+          "name_ps": "مایمي"
+        },
+        {
+          "name_en": "Nusay",
+          "name_ps": "نسی"
+        },
+        {
+          "name_en": "Raghistan",
+          "name_ps": "راغستان"
+        },
+        {
+          "name_en": "Shahri Buzurg",
+          "name_ps": "شهري بزرگ"
+        },
+        {
+          "name_en": "Sheghnan",
+          "name_ps": "شغنان"
+        },
+        {
+          "name_en": "Shekay",
+          "name_ps": "شکي"
+        },
+        {
+          "name_en": "Shuhada",
+          "name_ps": "شهدا"
+        },
+        {
+          "name_en": "Tagab",
+          "name_ps": "تګاب"
+        },
+        {
+          "name_en": "Tishkan",
+          "name_ps": "تشکان"
+        },
+        {
+          "name_en": "Wakhan",
+          "name_ps": "واخان"
+        },
+        {
+          "name_en": "Warduj",
+          "name_ps": "وردوج"
+        },
+        {
+          "name_en": "Yaftali Sufla",
+          "name_ps": "یفتلي سفلا"
+        },
+        {
+          "name_en": "Yamgan",
+          "name_ps": "یمګان"
+        },
+        {
+          "name_en": "Yawan",
+          "name_ps": "یاوان"
+        },
+        {
+          "name_en": "Zebak",
+          "name_ps": "زیباک"
+        }
+      ],
+      "major_cities_areas": [
+        "Fayzabad"
+      ]
+    },
+    {
+      "name_en": "Badghis",
+      "name_ps": "بادغیس",
+      "capital_en": "Qala-i-Naw",
+      "capital_ps": "قلعه‌نو",
+      "region": "West",
+      "district_count": 7,
+      "districts": [
+        {
+          "name_en": "Ab Kamari",
+          "name_ps": "آب‌کمري"
+        },
+        {
+          "name_en": "Ghormach",
+          "name_ps": "غورماچ"
+        },
+        {
+          "name_en": "Jawand",
+          "name_ps": "جوند"
+        },
+        {
+          "name_en": "Muqur",
+          "name_ps": "مقر"
+        },
+        {
+          "name_en": "Murghab",
+          "name_ps": "مرغاب"
+        },
+        {
+          "name_en": "Qadis",
+          "name_ps": "قادس"
+        },
+        {
+          "name_en": "Qala-i-Naw",
+          "name_ps": "قلعه‌نو"
+        }
+      ],
+      "major_cities_areas": [
+        "Qala-i-Naw"
+      ]
+    },
+    {
+      "name_en": "Baghlan",
+      "name_ps": "بغلان",
+      "capital_en": "Pul-i-Khumri",
+      "capital_ps": "پل‌خمري",
+      "region": "North-East",
+      "district_count": 15,
+      "districts": [
+        {
+          "name_en": "Andarab",
+          "name_ps": "اندراب"
+        },
+        {
+          "name_en": "Baghlani Jadid",
+          "name_ps": "بغلان جدید"
+        },
+        {
+          "name_en": "Burka",
+          "name_ps": "برکه"
+        },
+        {
+          "name_en": "Dahana-i-Ghuri",
+          "name_ps": "دهنه غوري"
+        },
+        {
+          "name_en": "Dih Salah",
+          "name_ps": "ده‌صلاح"
+        },
+        {
+          "name_en": "Dushi",
+          "name_ps": "دوشي"
+        },
+        {
+          "name_en": "Farang wa Gharu",
+          "name_ps": "فرنګ و غارو"
+        },
+        {
+          "name_en": "Guzargahi Nur",
+          "name_ps": "ګذرګاه نور"
+        },
+        {
+          "name_en": "Khinjan",
+          "name_ps": "خنجان"
+        },
+        {
+          "name_en": "Khost wa Fereng",
+          "name_ps": "خوست و فرنګ"
+        },
+        {
+          "name_en": "Khwaja Hijran",
+          "name_ps": "خواجه هجران"
+        },
+        {
+          "name_en": "Nahrin",
+          "name_ps": "نهرین"
+        },
+        {
+          "name_en": "Puli Hisar",
+          "name_ps": "پل‌حصار"
+        },
+        {
+          "name_en": "Puli Khumri",
+          "name_ps": "پل‌خمري"
+        },
+        {
+          "name_en": "Tala wa Barfak",
+          "name_ps": "تاله و برفک"
+        }
+      ],
+      "major_cities_areas": [
+        "Pul-i-Khumri",
+        "Baghlani Jadid",
+        "Nahrin",
+        "Andarab",
+        "Dushi"
+      ]
+    },
+    {
+      "name_en": "Balkh",
+      "name_ps": "بلخ",
+      "capital_en": "Mazar-i-Sharif",
+      "capital_ps": "مزار شریف",
+      "region": "North",
+      "district_count": 15,
+      "districts": [
+        {
+          "name_en": "Balkh",
+          "name_ps": "بلخ"
+        },
+        {
+          "name_en": "Chahar Bolak",
+          "name_ps": "چاربولک"
+        },
+        {
+          "name_en": "Chahar Kint",
+          "name_ps": "چارکنت"
+        },
+        {
+          "name_en": "Chimtal",
+          "name_ps": "چمتال"
+        },
+        {
+          "name_en": "Dawlatabad",
+          "name_ps": "دولت‌آباد"
+        },
+        {
+          "name_en": "Dihdadi",
+          "name_ps": "دهدادي"
+        },
+        {
+          "name_en": "Kaldar",
+          "name_ps": "کلدار"
+        },
+        {
+          "name_en": "Khulm",
+          "name_ps": "خلم"
+        },
+        {
+          "name_en": "Kishindih",
+          "name_ps": "کشنده"
+        },
+        {
+          "name_en": "Marmul",
+          "name_ps": "مارمل"
+        },
+        {
+          "name_en": "Mazar-i-Sharif",
+          "name_ps": "مزار شریف"
+        },
+        {
+          "name_en": "Nahri Shahi",
+          "name_ps": "نهر شاهي"
+        },
+        {
+          "name_en": "Sholgara",
+          "name_ps": "شولګره"
+        },
+        {
+          "name_en": "Shortepa",
+          "name_ps": "شورتیپه"
+        },
+        {
+          "name_en": "Zari",
+          "name_ps": "زاري"
+        }
+      ],
+      "major_cities_areas": [
+        "Mazar-i-Sharif",
+        "Balkh town",
+        "Khulm (Tashqurghan)",
+        "Hairatan",
+        "Dihdadi",
+        "Sholgara"
+      ]
+    },
+    {
+      "name_en": "Bamyan",
+      "name_ps": "بامیان",
+      "capital_en": "Bamyan",
+      "capital_ps": "بامیان",
+      "region": "Central",
+      "district_count": 7,
+      "districts": [
+        {
+          "name_en": "Bamyan",
+          "name_ps": "بامیان"
+        },
+        {
+          "name_en": "Kahmard",
+          "name_ps": "کهمرد"
+        },
+        {
+          "name_en": "Panjab",
+          "name_ps": "پنجاب"
+        },
+        {
+          "name_en": "Sayghan",
+          "name_ps": "سیغان"
+        },
+        {
+          "name_en": "Shibar",
+          "name_ps": "شیبر"
+        },
+        {
+          "name_en": "Waras",
+          "name_ps": "ورس"
+        },
+        {
+          "name_en": "Yakawlang",
+          "name_ps": "یکاولنګ"
+        }
+      ],
+      "major_cities_areas": [
+        "Bamyan"
+      ]
+    },
+    {
+      "name_en": "Daykundi",
+      "name_ps": "دایکندي",
+      "capital_en": "Nili",
+      "capital_ps": "نیلي",
+      "region": "Central",
+      "district_count": 9,
+      "districts": [
+        {
+          "name_en": "Ashtarlay",
+          "name_ps": "اشترلۍ"
+        },
+        {
+          "name_en": "Kijran",
+          "name_ps": "کجران"
+        },
+        {
+          "name_en": "Khadir",
+          "name_ps": "خدیر"
+        },
+        {
+          "name_en": "Kiti",
+          "name_ps": "کیټي"
+        },
+        {
+          "name_en": "Miramor",
+          "name_ps": "میرامور"
+        },
+        {
+          "name_en": "Nili",
+          "name_ps": "نیلي"
+        },
+        {
+          "name_en": "Pato",
+          "name_ps": "پاتو"
+        },
+        {
+          "name_en": "Sang-i-Takht",
+          "name_ps": "سنګ تخت"
+        },
+        {
+          "name_en": "Shahristan",
+          "name_ps": "شهرستان"
+        }
+      ],
+      "major_cities_areas": [
+        "Nili"
+      ]
+    },
+    {
+      "name_en": "Farah",
+      "name_ps": "فراه",
+      "capital_en": "Farah",
+      "capital_ps": "فراه",
+      "region": "West",
+      "district_count": 11,
+      "districts": [
+        {
+          "name_en": "Anar Dara",
+          "name_ps": "انار دره"
+        },
+        {
+          "name_en": "Bakwa",
+          "name_ps": "بکوا"
+        },
+        {
+          "name_en": "Bala Buluk",
+          "name_ps": "بالا بلوک"
+        },
+        {
+          "name_en": "Farah",
+          "name_ps": "فراه"
+        },
+        {
+          "name_en": "Gulistan",
+          "name_ps": "ګلستان"
+        },
+        {
+          "name_en": "Khaki Safed",
+          "name_ps": "خاک سفید"
+        },
+        {
+          "name_en": "Lash wa Juwayn",
+          "name_ps": "لاش و جوین"
+        },
+        {
+          "name_en": "Pur Chaman",
+          "name_ps": "پرچمن"
+        },
+        {
+          "name_en": "Pusht Rod",
+          "name_ps": "پشت رود"
+        },
+        {
+          "name_en": "Qala-i-Kah",
+          "name_ps": "قلعه کاه"
+        },
+        {
+          "name_en": "Shib Koh",
+          "name_ps": "شیب‌کوه"
+        }
+      ],
+      "major_cities_areas": [
+        "Farah"
+      ]
+    },
+    {
+      "name_en": "Faryab",
+      "name_ps": "فاریاب",
+      "capital_en": "Maymana",
+      "capital_ps": "میمنه",
+      "region": "North",
+      "district_count": 14,
+      "districts": [
+        {
+          "name_en": "Almar",
+          "name_ps": "المار"
+        },
+        {
+          "name_en": "Andkhoy",
+          "name_ps": "اندخوی"
+        },
+        {
+          "name_en": "Bilchiragh",
+          "name_ps": "بلچراغ"
+        },
+        {
+          "name_en": "Dawlatabad",
+          "name_ps": "دولت‌آباد"
+        },
+        {
+          "name_en": "Garziwan",
+          "name_ps": "ګرزیوان"
+        },
+        {
+          "name_en": "Khani Char Bagh",
+          "name_ps": "خان چار باغ"
+        },
+        {
+          "name_en": "Khwaja Sabz Posh",
+          "name_ps": "خواجه سبزپوش"
+        },
+        {
+          "name_en": "Kohistan",
+          "name_ps": "کوهستان"
+        },
+        {
+          "name_en": "Maymana",
+          "name_ps": "میمنه"
+        },
+        {
+          "name_en": "Pashtun Kot",
+          "name_ps": "پښتون‌کوټ"
+        },
+        {
+          "name_en": "Qaramqol",
+          "name_ps": "قرامقول"
+        },
+        {
+          "name_en": "Qaysar",
+          "name_ps": "قیصار"
+        },
+        {
+          "name_en": "Qurghan",
+          "name_ps": "قرغان"
+        },
+        {
+          "name_en": "Shirin Tagab",
+          "name_ps": "شیرین تګاب"
+        }
+      ],
+      "major_cities_areas": [
+        "Maymana"
+      ]
+    },
+    {
+      "name_en": "Ghazni",
+      "name_ps": "غزني",
+      "capital_en": "Ghazni",
+      "capital_ps": "غزني",
+      "region": "South-East",
+      "district_count": 19,
+      "districts": [
+        {
+          "name_en": "Ab Band",
+          "name_ps": "آب‌بند"
+        },
+        {
+          "name_en": "Ajristan",
+          "name_ps": "اجرستان"
+        },
+        {
+          "name_en": "Andar",
+          "name_ps": "اندر"
+        },
+        {
+          "name_en": "Dih Yak",
+          "name_ps": "ده‌یک"
+        },
+        {
+          "name_en": "Gelan",
+          "name_ps": "ګیلان"
+        },
+        {
+          "name_en": "Ghazni",
+          "name_ps": "غزني"
+        },
+        {
+          "name_en": "Giro",
+          "name_ps": "ګیرو"
+        },
+        {
+          "name_en": "Jaghatu",
+          "name_ps": "جغتو"
+        },
+        {
+          "name_en": "Jaghuri",
+          "name_ps": "جاغوري"
+        },
+        {
+          "name_en": "Khogyani",
+          "name_ps": "خوګیاني"
+        },
+        {
+          "name_en": "Khwaja Omari",
+          "name_ps": "خواجه عمري"
+        },
+        {
+          "name_en": "Malistan",
+          "name_ps": "مالستان"
+        },
+        {
+          "name_en": "Muqur",
+          "name_ps": "مقر"
+        },
+        {
+          "name_en": "Nawa",
+          "name_ps": "ناوه"
+        },
+        {
+          "name_en": "Nawur",
+          "name_ps": "ناور"
+        },
+        {
+          "name_en": "Qarabagh",
+          "name_ps": "قره‌باغ"
+        },
+        {
+          "name_en": "Rashidan",
+          "name_ps": "رشیدان"
+        },
+        {
+          "name_en": "Waghaz",
+          "name_ps": "واغظ"
+        },
+        {
+          "name_en": "Zana Khan",
+          "name_ps": "زنه‌خان"
+        }
+      ],
+      "major_cities_areas": [
+        "Ghazni City",
+        "Qarabagh",
+        "Jaghuri",
+        "Muqur",
+        "Andar"
+      ]
+    },
+    {
+      "name_en": "Ghor",
+      "name_ps": "غور",
+      "capital_en": "Firoz Koh (Chaghcharan)",
+      "capital_ps": "فیروزکوه",
+      "region": "West",
+      "district_count": 10,
+      "districts": [
+        {
+          "name_en": "Charsadra",
+          "name_ps": "چارصدَره"
+        },
+        {
+          "name_en": "Dawlat Yar",
+          "name_ps": "دولت‌یار"
+        },
+        {
+          "name_en": "Du Layna",
+          "name_ps": "دولینه"
+        },
+        {
+          "name_en": "Firoz Koh",
+          "name_ps": "فیروزکوه"
+        },
+        {
+          "name_en": "Lal wa Sarjangal",
+          "name_ps": "لعل و سرجنګل"
+        },
+        {
+          "name_en": "Pasaband",
+          "name_ps": "پسابند"
+        },
+        {
+          "name_en": "Saghar",
+          "name_ps": "ساغر"
+        },
+        {
+          "name_en": "Shahrak",
+          "name_ps": "شهرک"
+        },
+        {
+          "name_en": "Taywara",
+          "name_ps": "تیوره"
+        },
+        {
+          "name_en": "Tulak",
+          "name_ps": "تولک"
+        }
+      ],
+      "major_cities_areas": [
+        "Firoz Koh (Chaghcharan)"
+      ]
+    },
+    {
+      "name_en": "Helmand",
+      "name_ps": "هلمند",
+      "capital_en": "Lashkargah",
+      "capital_ps": "لښکرګاه",
+      "region": "South",
+      "district_count": 13,
+      "districts": [
+        {
+          "name_en": "Baghran",
+          "name_ps": "بغران"
+        },
+        {
+          "name_en": "Dishu",
+          "name_ps": "دیشو"
+        },
+        {
+          "name_en": "Garmsir",
+          "name_ps": "ګرمسیر"
+        },
+        {
+          "name_en": "Kajaki",
+          "name_ps": "کجکي"
+        },
+        {
+          "name_en": "Khanashin",
+          "name_ps": "خانشین"
+        },
+        {
+          "name_en": "Lashkargah",
+          "name_ps": "لښکرګاه"
+        },
+        {
+          "name_en": "Musa Qala",
+          "name_ps": "موسي قلعه"
+        },
+        {
+          "name_en": "Nad Ali",
+          "name_ps": "نادعلي"
+        },
+        {
+          "name_en": "Nahr-i-Saraj",
+          "name_ps": "نهر سراج"
+        },
+        {
+          "name_en": "Naw Zad",
+          "name_ps": "نوزاد"
+        },
+        {
+          "name_en": "Nawa-i-Barakzayi",
+          "name_ps": "ناوه بارکزیي"
+        },
+        {
+          "name_en": "Sangin",
+          "name_ps": "سنګین"
+        },
+        {
+          "name_en": "Washir",
+          "name_ps": "واشیر"
+        }
+      ],
+      "major_cities_areas": [
+        "Lashkargah",
+        "Nad Ali",
+        "Garmsir",
+        "Sangin",
+        "Musa Qala",
+        "Kajaki"
+      ]
+    },
+    {
+      "name_en": "Herat",
+      "name_ps": "هرات",
+      "capital_en": "Herat",
+      "capital_ps": "هرات",
+      "region": "West",
+      "district_count": 16,
+      "districts": [
+        {
+          "name_en": "Adraskan",
+          "name_ps": "ادرسکن"
+        },
+        {
+          "name_en": "Chishti Sharif",
+          "name_ps": "چشت شریف"
+        },
+        {
+          "name_en": "Farsi",
+          "name_ps": "فارسي"
+        },
+        {
+          "name_en": "Ghoryan",
+          "name_ps": "غوریان"
+        },
+        {
+          "name_en": "Gulran",
+          "name_ps": "ګلران"
+        },
+        {
+          "name_en": "Guzara",
+          "name_ps": "ګذره"
+        },
+        {
+          "name_en": "Herat",
+          "name_ps": "هرات"
+        },
+        {
+          "name_en": "Injil",
+          "name_ps": "انجیل"
+        },
+        {
+          "name_en": "Karukh",
+          "name_ps": "کرخ"
+        },
+        {
+          "name_en": "Kohsan",
+          "name_ps": "کهسان"
+        },
+        {
+          "name_en": "Kushk",
+          "name_ps": "کشک"
+        },
+        {
+          "name_en": "Kushki Kuhna",
+          "name_ps": "کشک کهنه"
+        },
+        {
+          "name_en": "Obe",
+          "name_ps": "اوبه"
+        },
+        {
+          "name_en": "Pashtun Zarghun",
+          "name_ps": "پښتون زرغون"
+        },
+        {
+          "name_en": "Shindand",
+          "name_ps": "شینډنډ"
+        },
+        {
+          "name_en": "Zinda Jan",
+          "name_ps": "زنده‌جان"
+        }
+      ],
+      "major_cities_areas": [
+        "Herat City",
+        "Guzara",
+        "Injil",
+        "Karukh",
+        "Shindand",
+        "Islam Qala (Kohsan)",
+        "Kushk (Rabati Sangi)"
+      ]
+    },
+    {
+      "name_en": "Jowzjan",
+      "name_ps": "جوزجان",
+      "capital_en": "Sheberghan",
+      "capital_ps": "شبرغان",
+      "region": "North",
+      "district_count": 11,
+      "districts": [
+        {
+          "name_en": "Aqcha",
+          "name_ps": "آقچه"
+        },
+        {
+          "name_en": "Darzab",
+          "name_ps": "درزاب"
+        },
+        {
+          "name_en": "Fayzabad",
+          "name_ps": "فیض‌آباد"
+        },
+        {
+          "name_en": "Khamyab",
+          "name_ps": "خمیاب"
+        },
+        {
+          "name_en": "Khanqa",
+          "name_ps": "خانقاه"
+        },
+        {
+          "name_en": "Khwaja Du Koh",
+          "name_ps": "خواجه دوکوه"
+        },
+        {
+          "name_en": "Mardyan",
+          "name_ps": "مردیان"
+        },
+        {
+          "name_en": "Mingajik",
+          "name_ps": "منګجک"
+        },
+        {
+          "name_en": "Qarqin",
+          "name_ps": "قرقین"
+        },
+        {
+          "name_en": "Qush Tepa",
+          "name_ps": "قوش‌تیپه"
+        },
+        {
+          "name_en": "Sheberghan",
+          "name_ps": "شبرغان"
+        }
+      ],
+      "major_cities_areas": [
+        "Sheberghan"
+      ]
+    },
+    {
+      "name_en": "Kabul",
+      "name_ps": "کابل",
+      "capital_en": "Kabul",
+      "capital_ps": "کابل",
+      "region": "Central",
+      "district_count": 15,
+      "districts": [
+        {
+          "name_en": "Bagrami",
+          "name_ps": "بګرامي"
+        },
+        {
+          "name_en": "Chahar Asyab",
+          "name_ps": "چارآسیاب"
+        },
+        {
+          "name_en": "Deh Sabz",
+          "name_ps": "ده‌سبز"
+        },
+        {
+          "name_en": "Farza",
+          "name_ps": "فرزه"
+        },
+        {
+          "name_en": "Guldara",
+          "name_ps": "ګلدره"
+        },
+        {
+          "name_en": "Istalif",
+          "name_ps": "استالف"
+        },
+        {
+          "name_en": "Kabul",
+          "name_ps": "کابل"
+        },
+        {
+          "name_en": "Kalakan",
+          "name_ps": "کلکان"
+        },
+        {
+          "name_en": "Khaki Jabbar",
+          "name_ps": "خاکي جبار"
+        },
+        {
+          "name_en": "Mir Bacha Kot",
+          "name_ps": "میر بچه‌کوټ"
+        },
+        {
+          "name_en": "Mussahi",
+          "name_ps": "موسهي"
+        },
+        {
+          "name_en": "Paghman",
+          "name_ps": "پغمان"
+        },
+        {
+          "name_en": "Qarabagh",
+          "name_ps": "قره‌باغ"
+        },
+        {
+          "name_en": "Shakardara",
+          "name_ps": "شکردره"
+        },
+        {
+          "name_en": "Surobi",
+          "name_ps": "سروبي"
+        }
+      ],
+      "major_cities_areas": [
+        "Kabul City (22 municipal districts / ناحیې)",
+        "Khair Khana",
+        "Kart-e-Naw",
+        "Kart-e-Char",
+        "Shahr-e-Naw",
+        "Wazir Akbar Khan",
+        "Macrorayan",
+        "Ahmad Shah Baba Mina",
+        "Qasaba",
+        "Deh Afghanan",
+        "Kote Sangi",
+        "Darul Aman",
+        "Pul-e-Charkhi",
+        "Bagrami",
+        "Paghman"
+      ]
+    },
+    {
+      "name_en": "Kandahar",
+      "name_ps": "کندهار",
+      "capital_en": "Kandahar",
+      "capital_ps": "کندهار",
+      "region": "South",
+      "district_count": 16,
+      "districts": [
+        {
+          "name_en": "Arghandab",
+          "name_ps": "ارغنداب"
+        },
+        {
+          "name_en": "Arghistan",
+          "name_ps": "ارغستان"
+        },
+        {
+          "name_en": "Daman",
+          "name_ps": "دامان"
+        },
+        {
+          "name_en": "Dand",
+          "name_ps": "ډنډ"
+        },
+        {
+          "name_en": "Ghorak",
+          "name_ps": "غورک"
+        },
+        {
+          "name_en": "Kandahar",
+          "name_ps": "کندهار"
+        },
+        {
+          "name_en": "Khakrez",
+          "name_ps": "خاکریز"
+        },
+        {
+          "name_en": "Maruf",
+          "name_ps": "معروف"
+        },
+        {
+          "name_en": "Maywand",
+          "name_ps": "میوند"
+        },
+        {
+          "name_en": "Miyanishin",
+          "name_ps": "میانشین"
+        },
+        {
+          "name_en": "Panjwayi",
+          "name_ps": "پنجوایي"
+        },
+        {
+          "name_en": "Reg",
+          "name_ps": "ریګ"
+        },
+        {
+          "name_en": "Shah Wali Kot",
+          "name_ps": "شاه ولي‌کوټ"
+        },
+        {
+          "name_en": "Shorabak",
+          "name_ps": "شورابک"
+        },
+        {
+          "name_en": "Spin Boldak",
+          "name_ps": "سپین بولدک"
+        },
+        {
+          "name_en": "Zhari",
+          "name_ps": "ژړۍ"
+        }
+      ],
+      "major_cities_areas": [
+        "Kandahar City",
+        "Arghandab",
+        "Dand",
+        "Panjwayi",
+        "Spin Boldak",
+        "Maywand",
+        "Zhari"
+      ]
+    },
+    {
+      "name_en": "Kapisa",
+      "name_ps": "کاپیسا",
+      "capital_en": "Mahmud Raqi",
+      "capital_ps": "محمود راقي",
+      "region": "Central",
+      "district_count": 7,
+      "districts": [
+        {
+          "name_en": "Alasay",
+          "name_ps": "الاسای"
+        },
+        {
+          "name_en": "Hisa-i-Awali Kohistan",
+          "name_ps": "حصه اول کوهستان"
+        },
+        {
+          "name_en": "Hisa-i-Duwumi Kohistan",
+          "name_ps": "حصه دوم کوهستان"
+        },
+        {
+          "name_en": "Koh Band",
+          "name_ps": "کوه‌بند"
+        },
+        {
+          "name_en": "Mahmud Raqi",
+          "name_ps": "محمود راقي"
+        },
+        {
+          "name_en": "Nijrab",
+          "name_ps": "نجراب"
+        },
+        {
+          "name_en": "Tagab",
+          "name_ps": "تګاب"
+        }
+      ],
+      "major_cities_areas": [
+        "Mahmud Raqi"
+      ]
+    },
+    {
+      "name_en": "Khost",
+      "name_ps": "خوست",
+      "capital_en": "Khost (Matun)",
+      "capital_ps": "خوست",
+      "region": "South-East",
+      "district_count": 13,
+      "districts": [
+        {
+          "name_en": "Bak",
+          "name_ps": "باک"
+        },
+        {
+          "name_en": "Gurbuz",
+          "name_ps": "ګربز"
+        },
+        {
+          "name_en": "Jaji Maydan",
+          "name_ps": "جاځي میدان"
+        },
+        {
+          "name_en": "Khost",
+          "name_ps": "خوست"
+        },
+        {
+          "name_en": "Mandozayi",
+          "name_ps": "مندوزیي"
+        },
+        {
+          "name_en": "Musa Khel",
+          "name_ps": "موسي‌خېل"
+        },
+        {
+          "name_en": "Nadir Shah Kot",
+          "name_ps": "نادرشاه‌کوټ"
+        },
+        {
+          "name_en": "Qalandar",
+          "name_ps": "قلندر"
+        },
+        {
+          "name_en": "Sabari",
+          "name_ps": "صبري"
+        },
+        {
+          "name_en": "Shamal",
+          "name_ps": "شمل"
+        },
+        {
+          "name_en": "Spera",
+          "name_ps": "سپیره"
+        },
+        {
+          "name_en": "Tani",
+          "name_ps": "ټني"
+        },
+        {
+          "name_en": "Zazai Maydan",
+          "name_ps": "ځاځي میدان"
+        }
+      ],
+      "major_cities_areas": [
+        "Khost City (Matun)",
+        "Gurbuz",
+        "Tani",
+        "Sabari",
+        "Musa Khel"
+      ]
+    },
+    {
+      "name_en": "Kunar",
+      "name_ps": "کونړ",
+      "capital_en": "Asadabad",
+      "capital_ps": "اسعدآباد",
+      "region": "East",
+      "district_count": 15,
+      "districts": [
+        {
+          "name_en": "Asadabad",
+          "name_ps": "اسعدآباد"
+        },
+        {
+          "name_en": "Bar Kunar",
+          "name_ps": "بر کونړ"
+        },
+        {
+          "name_en": "Chapa Dara",
+          "name_ps": "چپه دره"
+        },
+        {
+          "name_en": "Chawkay",
+          "name_ps": "چوکۍ"
+        },
+        {
+          "name_en": "Dangam",
+          "name_ps": "ډنګام"
+        },
+        {
+          "name_en": "Dara-i-Pech",
+          "name_ps": "دره پیچ"
+        },
+        {
+          "name_en": "Ghaziabad",
+          "name_ps": "غازي‌آباد"
+        },
+        {
+          "name_en": "Khas Kunar",
+          "name_ps": "خاص کونړ"
+        },
+        {
+          "name_en": "Marawara",
+          "name_ps": "مروره"
+        },
+        {
+          "name_en": "Narang wa Badil",
+          "name_ps": "نارنګ و بدیل"
+        },
+        {
+          "name_en": "Nari",
+          "name_ps": "ناړۍ"
+        },
+        {
+          "name_en": "Nurgal",
+          "name_ps": "نورګل"
+        },
+        {
+          "name_en": "Sarkani",
+          "name_ps": "سرکاڼي"
+        },
+        {
+          "name_en": "Shigal wa Sheltan",
+          "name_ps": "شیګل و شلتن"
+        },
+        {
+          "name_en": "Watapur",
+          "name_ps": "وټه‌پور"
+        }
+      ],
+      "major_cities_areas": [
+        "Asadabad"
+      ]
+    },
+    {
+      "name_en": "Kunduz",
+      "name_ps": "کندز",
+      "capital_en": "Kunduz",
+      "capital_ps": "کندز",
+      "region": "North-East",
+      "district_count": 7,
+      "districts": [
+        {
+          "name_en": "Ali Abad",
+          "name_ps": "علي‌آباد"
+        },
+        {
+          "name_en": "Archi",
+          "name_ps": "ارچي"
+        },
+        {
+          "name_en": "Chahar Dara",
+          "name_ps": "چار دره"
+        },
+        {
+          "name_en": "Imam Sahib",
+          "name_ps": "امام صاحب"
+        },
+        {
+          "name_en": "Khanabad",
+          "name_ps": "خان‌آباد"
+        },
+        {
+          "name_en": "Kunduz",
+          "name_ps": "کندز"
+        },
+        {
+          "name_en": "Qala-i-Zal",
+          "name_ps": "قلعه ذال"
+        }
+      ],
+      "major_cities_areas": [
+        "Kunduz City",
+        "Imam Sahib",
+        "Khanabad",
+        "Chahar Dara",
+        "Ali Abad"
+      ]
+    },
+    {
+      "name_en": "Laghman",
+      "name_ps": "لغمان",
+      "capital_en": "Mehtarlam",
+      "capital_ps": "مهترلام",
+      "region": "East",
+      "district_count": 5,
+      "districts": [
+        {
+          "name_en": "Alingar",
+          "name_ps": "علینګار"
+        },
+        {
+          "name_en": "Alishing",
+          "name_ps": "علشنګ"
+        },
+        {
+          "name_en": "Dawlat Shah",
+          "name_ps": "دولت‌شاه"
+        },
+        {
+          "name_en": "Mehtarlam",
+          "name_ps": "مهترلام"
+        },
+        {
+          "name_en": "Qarghayi",
+          "name_ps": "قرغیي"
+        }
+      ],
+      "major_cities_areas": [
+        "Mehtarlam"
+      ]
+    },
+    {
+      "name_en": "Logar",
+      "name_ps": "لوګر",
+      "capital_en": "Pul-i-Alam",
+      "capital_ps": "پل‌علم",
+      "region": "Central",
+      "district_count": 7,
+      "districts": [
+        {
+          "name_en": "Azra",
+          "name_ps": "ازره"
+        },
+        {
+          "name_en": "Baraki Barak",
+          "name_ps": "برکي برک"
+        },
+        {
+          "name_en": "Charkh",
+          "name_ps": "چرخ"
+        },
+        {
+          "name_en": "Kharwar",
+          "name_ps": "خروار"
+        },
+        {
+          "name_en": "Khoshi",
+          "name_ps": "خوشي"
+        },
+        {
+          "name_en": "Mohammad Agha",
+          "name_ps": "محمدآغه"
+        },
+        {
+          "name_en": "Pul-i-Alam",
+          "name_ps": "پل‌علم"
+        }
+      ],
+      "major_cities_areas": [
+        "Pul-i-Alam"
+      ]
+    },
+    {
+      "name_en": "Nangarhar",
+      "name_ps": "ننګرهار",
+      "capital_en": "Jalalabad",
+      "capital_ps": "جلال‌آباد",
+      "region": "East",
+      "district_count": 23,
+      "districts": [
+        {
+          "name_en": "Achin",
+          "name_ps": "اچین"
+        },
+        {
+          "name_en": "Bati Kot",
+          "name_ps": "بټي‌کوټ"
+        },
+        {
+          "name_en": "Behsud",
+          "name_ps": "بهسود"
+        },
+        {
+          "name_en": "Chaparhar",
+          "name_ps": "چپرهار"
+        },
+        {
+          "name_en": "Dara-i-Nur",
+          "name_ps": "دره نور"
+        },
+        {
+          "name_en": "Deh Bala (Haska Meyna)",
+          "name_ps": "ده بالا"
+        },
+        {
+          "name_en": "Dur Baba",
+          "name_ps": "دور بابا"
+        },
+        {
+          "name_en": "Goshta",
+          "name_ps": "ګوشته"
+        },
+        {
+          "name_en": "Hisarak",
+          "name_ps": "حصارک"
+        },
+        {
+          "name_en": "Jalalabad",
+          "name_ps": "جلال‌آباد"
+        },
+        {
+          "name_en": "Kama",
+          "name_ps": "کامه"
+        },
+        {
+          "name_en": "Khogyani",
+          "name_ps": "خوګیاني"
+        },
+        {
+          "name_en": "Kot",
+          "name_ps": "کوټ"
+        },
+        {
+          "name_en": "Kuz Kunar",
+          "name_ps": "کوز کونړ"
+        },
+        {
+          "name_en": "Lal Pur",
+          "name_ps": "لعل‌پور"
+        },
+        {
+          "name_en": "Momand Dara",
+          "name_ps": "مومند دره"
+        },
+        {
+          "name_en": "Nazyan",
+          "name_ps": "نازیان"
+        },
+        {
+          "name_en": "Pachir wa Agam",
+          "name_ps": "پچیر و اګام"
+        },
+        {
+          "name_en": "Rodat",
+          "name_ps": "رودات"
+        },
+        {
+          "name_en": "Sherzad",
+          "name_ps": "شیرزاد"
+        },
+        {
+          "name_en": "Shinwar",
+          "name_ps": "شینوار"
+        },
+        {
+          "name_en": "Spinghar",
+          "name_ps": "سپین‌غر"
+        },
+        {
+          "name_en": "Surkh Rod",
+          "name_ps": "سرخ‌رود"
+        }
+      ],
+      "major_cities_areas": [
+        "Jalalabad City",
+        "Behsud",
+        "Surkh Rod",
+        "Kama",
+        "Shinwar (Ghani Khel)",
+        "Achin",
+        "Khogyani",
+        "Rodat (Hisar Shahi)",
+        "Bati Kot",
+        "Momand Dara (Torkham road)"
+      ]
+    },
+    {
+      "name_en": "Nimroz",
+      "name_ps": "نیمروز",
+      "capital_en": "Zaranj",
+      "capital_ps": "زرنج",
+      "region": "South-West",
+      "district_count": 6,
+      "districts": [
+        {
+          "name_en": "Chakhansur",
+          "name_ps": "چخانسور"
+        },
+        {
+          "name_en": "Chahar Burjak",
+          "name_ps": "چار برجک"
+        },
+        {
+          "name_en": "Delaram",
+          "name_ps": "دلارام"
+        },
+        {
+          "name_en": "Kang",
+          "name_ps": "کنګ"
+        },
+        {
+          "name_en": "Khash Rod",
+          "name_ps": "خاش‌رود"
+        },
+        {
+          "name_en": "Zaranj",
+          "name_ps": "زرنج"
+        }
+      ],
+      "major_cities_areas": [
+        "Zaranj"
+      ]
+    },
+    {
+      "name_en": "Nuristan",
+      "name_ps": "نورستان",
+      "capital_en": "Parun",
+      "capital_ps": "پارون",
+      "region": "East",
+      "district_count": 8,
+      "districts": [
+        {
+          "name_en": "Barg-i-Matal",
+          "name_ps": "برګ‌مټال"
+        },
+        {
+          "name_en": "Du Ab",
+          "name_ps": "دوآب"
+        },
+        {
+          "name_en": "Kamdesh",
+          "name_ps": "کامدیش"
+        },
+        {
+          "name_en": "Mandol",
+          "name_ps": "منډول"
+        },
+        {
+          "name_en": "Nurgaram",
+          "name_ps": "نورګرام"
+        },
+        {
+          "name_en": "Parun",
+          "name_ps": "پارون"
+        },
+        {
+          "name_en": "Wama",
+          "name_ps": "واما"
+        },
+        {
+          "name_en": "Waygal",
+          "name_ps": "وایګل"
+        }
+      ],
+      "major_cities_areas": [
+        "Parun"
+      ]
+    },
+    {
+      "name_en": "Paktia",
+      "name_ps": "پکتیا",
+      "capital_en": "Gardez",
+      "capital_ps": "ګردیز",
+      "region": "South-East",
+      "district_count": 12,
+      "districts": [
+        {
+          "name_en": "Ahmadabad",
+          "name_ps": "احمدآباد"
+        },
+        {
+          "name_en": "Chamkani",
+          "name_ps": "څمکني"
+        },
+        {
+          "name_en": "Dand wa Patan",
+          "name_ps": "ډنډ و پټان"
+        },
+        {
+          "name_en": "Gardez",
+          "name_ps": "ګردیز"
+        },
+        {
+          "name_en": "Jaji",
+          "name_ps": "جاځي"
+        },
+        {
+          "name_en": "Janikhel",
+          "name_ps": "جاني‌خېل"
+        },
+        {
+          "name_en": "Lija Ahmad Khel",
+          "name_ps": "لجه احمدخېل"
+        },
+        {
+          "name_en": "Sayed Karam",
+          "name_ps": "سید کرم"
+        },
+        {
+          "name_en": "Shawak",
+          "name_ps": "شواک"
+        },
+        {
+          "name_en": "Wuza Zadran",
+          "name_ps": "وژه ځدراڼ"
+        },
+        {
+          "name_en": "Zazi",
+          "name_ps": "ځاځي"
+        },
+        {
+          "name_en": "Zurmat",
+          "name_ps": "زرمت"
+        }
+      ],
+      "major_cities_areas": [
+        "Gardez"
+      ]
+    },
+    {
+      "name_en": "Paktika",
+      "name_ps": "پکتیکا",
+      "capital_en": "Sharana",
+      "capital_ps": "ښرنه",
+      "region": "South-East",
+      "district_count": 19,
+      "districts": [
+        {
+          "name_en": "Barmal",
+          "name_ps": "برمل"
+        },
+        {
+          "name_en": "Dila",
+          "name_ps": "ډیله"
+        },
+        {
+          "name_en": "Gayan",
+          "name_ps": "ګیان"
+        },
+        {
+          "name_en": "Gomal",
+          "name_ps": "ګومل"
+        },
+        {
+          "name_en": "Janikhel",
+          "name_ps": "جاني‌خېل"
+        },
+        {
+          "name_en": "Khair Kot",
+          "name_ps": "خیرکوټ"
+        },
+        {
+          "name_en": "Mata Khan",
+          "name_ps": "مټاخان"
+        },
+        {
+          "name_en": "Nika",
+          "name_ps": "نکه"
+        },
+        {
+          "name_en": "Omna",
+          "name_ps": "اومنه"
+        },
+        {
+          "name_en": "Sar Hawza",
+          "name_ps": "سرحوضه"
+        },
+        {
+          "name_en": "Sarobi",
+          "name_ps": "سروبي"
+        },
+        {
+          "name_en": "Sharana",
+          "name_ps": "ښرنه"
+        },
+        {
+          "name_en": "Terwa",
+          "name_ps": "تروا"
+        },
+        {
+          "name_en": "Urgun",
+          "name_ps": "اورګون"
+        },
+        {
+          "name_en": "Waza Khwa",
+          "name_ps": "وازه‌خوا"
+        },
+        {
+          "name_en": "Wor Mamay",
+          "name_ps": "ورممي"
+        },
+        {
+          "name_en": "Yahya Khel",
+          "name_ps": "یحيي‌خېل"
+        },
+        {
+          "name_en": "Yusuf Khel",
+          "name_ps": "یوسف‌خېل"
+        },
+        {
+          "name_en": "Ziruk",
+          "name_ps": "زیړوک"
+        }
+      ],
+      "major_cities_areas": [
+        "Sharana"
+      ]
+    },
+    {
+      "name_en": "Panjshir",
+      "name_ps": "پنجشیر",
+      "capital_en": "Bazarak",
+      "capital_ps": "بازارک",
+      "region": "Central",
+      "district_count": 7,
+      "districts": [
+        {
+          "name_en": "Abshar",
+          "name_ps": "آبشار"
+        },
+        {
+          "name_en": "Anaba",
+          "name_ps": "عنابه"
+        },
+        {
+          "name_en": "Bazarak",
+          "name_ps": "بازارک"
+        },
+        {
+          "name_en": "Dara",
+          "name_ps": "دره"
+        },
+        {
+          "name_en": "Khinj",
+          "name_ps": "خنج"
+        },
+        {
+          "name_en": "Paryan",
+          "name_ps": "پریان"
+        },
+        {
+          "name_en": "Rokha",
+          "name_ps": "روخه"
+        }
+      ],
+      "major_cities_areas": [
+        "Bazarak"
+      ]
+    },
+    {
+      "name_en": "Parwan",
+      "name_ps": "پروان",
+      "capital_en": "Charikar",
+      "capital_ps": "چاریکار",
+      "region": "Central",
+      "district_count": 10,
+      "districts": [
+        {
+          "name_en": "Bagram",
+          "name_ps": "بګرام"
+        },
+        {
+          "name_en": "Charikar",
+          "name_ps": "چاریکار"
+        },
+        {
+          "name_en": "Ghorband",
+          "name_ps": "غوربند"
+        },
+        {
+          "name_en": "Jabal Saraj",
+          "name_ps": "جبل‌السراج"
+        },
+        {
+          "name_en": "Kohi Safi",
+          "name_ps": "کوه‌صافي"
+        },
+        {
+          "name_en": "Salang",
+          "name_ps": "سالنګ"
+        },
+        {
+          "name_en": "Sayed Khel",
+          "name_ps": "سیدخېل"
+        },
+        {
+          "name_en": "Sheikh Ali",
+          "name_ps": "شیخ‌علي"
+        },
+        {
+          "name_en": "Shinwari",
+          "name_ps": "شینواري"
+        },
+        {
+          "name_en": "Surkh Parsa",
+          "name_ps": "سرخ پارسا"
+        }
+      ],
+      "major_cities_areas": [
+        "Charikar"
+      ]
+    },
+    {
+      "name_en": "Samangan",
+      "name_ps": "سمنګان",
+      "capital_en": "Aybak",
+      "capital_ps": "ایبک",
+      "region": "North",
+      "district_count": 7,
+      "districts": [
+        {
+          "name_en": "Aybak",
+          "name_ps": "ایبک"
+        },
+        {
+          "name_en": "Dara-i-Suf-i-Bala",
+          "name_ps": "دره صوف بالا"
+        },
+        {
+          "name_en": "Dara-i-Suf-i-Payin",
+          "name_ps": "دره صوف پایان"
+        },
+        {
+          "name_en": "Feroz Nakhchir",
+          "name_ps": "فیروز نخچیر"
+        },
+        {
+          "name_en": "Hazrat-i-Sultan",
+          "name_ps": "حضرت سلطان"
+        },
+        {
+          "name_en": "Khuram wa Sarbagh",
+          "name_ps": "خرم و سرباغ"
+        },
+        {
+          "name_en": "Ruyi Du Ab",
+          "name_ps": "رویي دوآب"
+        }
+      ],
+      "major_cities_areas": [
+        "Aybak"
+      ]
+    },
+    {
+      "name_en": "Sar-e-Pol",
+      "name_ps": "سرپل",
+      "capital_en": "Sar-e-Pol",
+      "capital_ps": "سرپل",
+      "region": "North",
+      "district_count": 7,
+      "districts": [
+        {
+          "name_en": "Balkhab",
+          "name_ps": "بلخاب"
+        },
+        {
+          "name_en": "Gosfandi",
+          "name_ps": "ګوسفندي"
+        },
+        {
+          "name_en": "Kohistanat",
+          "name_ps": "کوهستانات"
+        },
+        {
+          "name_en": "Sangcharak",
+          "name_ps": "سنګچارک"
+        },
+        {
+          "name_en": "Sar-e-Pol",
+          "name_ps": "سرپل"
+        },
+        {
+          "name_en": "Sayyad",
+          "name_ps": "صیاد"
+        },
+        {
+          "name_en": "Sozma Qala",
+          "name_ps": "سوزمه قلعه"
+        }
+      ],
+      "major_cities_areas": [
+        "Sar-e-Pol"
+      ]
+    },
+    {
+      "name_en": "Takhar",
+      "name_ps": "تخار",
+      "capital_en": "Taluqan",
+      "capital_ps": "تالقان",
+      "region": "North-East",
+      "district_count": 17,
+      "districts": [
+        {
+          "name_en": "Baharak",
+          "name_ps": "بهارک"
+        },
+        {
+          "name_en": "Bangi",
+          "name_ps": "بنګي"
+        },
+        {
+          "name_en": "Chah Ab",
+          "name_ps": "چاه‌آب"
+        },
+        {
+          "name_en": "Chal",
+          "name_ps": "چال"
+        },
+        {
+          "name_en": "Darqad",
+          "name_ps": "درقد"
+        },
+        {
+          "name_en": "Dashti Qala",
+          "name_ps": "دشت قلعه"
+        },
+        {
+          "name_en": "Farkhar",
+          "name_ps": "فرخار"
+        },
+        {
+          "name_en": "Hazar Sumuch",
+          "name_ps": "هزار سموچ"
+        },
+        {
+          "name_en": "Ishkamish",
+          "name_ps": "اشکمش"
+        },
+        {
+          "name_en": "Kalafgan",
+          "name_ps": "کلفګان"
+        },
+        {
+          "name_en": "Khwaja Bahauddin",
+          "name_ps": "خواجه بهاءالدین"
+        },
+        {
+          "name_en": "Khwaja Ghar",
+          "name_ps": "خواجه غار"
+        },
+        {
+          "name_en": "Namak Ab",
+          "name_ps": "نمک‌آب"
+        },
+        {
+          "name_en": "Rustaq",
+          "name_ps": "رستاق"
+        },
+        {
+          "name_en": "Taluqan",
+          "name_ps": "تالقان"
+        },
+        {
+          "name_en": "Warsaj",
+          "name_ps": "ورسج"
+        },
+        {
+          "name_en": "Yangi Qala",
+          "name_ps": "ینګي قلعه"
+        }
+      ],
+      "major_cities_areas": [
+        "Taluqan"
+      ]
+    },
+    {
+      "name_en": "Uruzgan",
+      "name_ps": "ارزګان",
+      "capital_en": "Tarinkot",
+      "capital_ps": "ترینکوټ",
+      "region": "South",
+      "district_count": 7,
+      "districts": [
+        {
+          "name_en": "Chinarto",
+          "name_ps": "چنارتو"
+        },
+        {
+          "name_en": "Chora",
+          "name_ps": "چوره"
+        },
+        {
+          "name_en": "Deh Rawood",
+          "name_ps": "دهراوود"
+        },
+        {
+          "name_en": "Gizab",
+          "name_ps": "ګیزاب"
+        },
+        {
+          "name_en": "Khas Uruzgan",
+          "name_ps": "خاص ارزګان"
+        },
+        {
+          "name_en": "Shahidi Hassas",
+          "name_ps": "شهیدي حساس"
+        },
+        {
+          "name_en": "Tarinkot",
+          "name_ps": "ترینکوټ"
+        }
+      ],
+      "major_cities_areas": [
+        "Tarinkot"
+      ]
+    },
+    {
+      "name_en": "Wardak",
+      "name_ps": "میدان وردک",
+      "capital_en": "Maidan Shahr",
+      "capital_ps": "میدان‌شهر",
+      "region": "Central",
+      "district_count": 9,
+      "districts": [
+        {
+          "name_en": "Chak",
+          "name_ps": "چک"
+        },
+        {
+          "name_en": "Day Mirdad",
+          "name_ps": "دایمیرداد"
+        },
+        {
+          "name_en": "Hisa-i-Awali Bihsud",
+          "name_ps": "حصه اول بهسود"
+        },
+        {
+          "name_en": "Jaghatu",
+          "name_ps": "جغتو"
+        },
+        {
+          "name_en": "Jalrez",
+          "name_ps": "جلریز"
+        },
+        {
+          "name_en": "Maidan Shahr",
+          "name_ps": "میدان‌شهر"
+        },
+        {
+          "name_en": "Markazi Bihsud",
+          "name_ps": "مرکزي بهسود"
+        },
+        {
+          "name_en": "Nirkh",
+          "name_ps": "نرخ"
+        },
+        {
+          "name_en": "Saydabad",
+          "name_ps": "سیدآباد"
+        }
+      ],
+      "major_cities_areas": [
+        "Maidan Shahr"
+      ]
+    },
+    {
+      "name_en": "Zabul",
+      "name_ps": "زابل",
+      "capital_en": "Qalat",
+      "capital_ps": "قلات",
+      "region": "South",
+      "district_count": 11,
+      "districts": [
+        {
+          "name_en": "Arghandab",
+          "name_ps": "ارغنداب"
+        },
+        {
+          "name_en": "Atghar",
+          "name_ps": "اتغر"
+        },
+        {
+          "name_en": "Daychopan",
+          "name_ps": "دایچوپان"
+        },
+        {
+          "name_en": "Kakar",
+          "name_ps": "کاکړ"
+        },
+        {
+          "name_en": "Mizan",
+          "name_ps": "میزان"
+        },
+        {
+          "name_en": "Naw Bahar",
+          "name_ps": "نوبهار"
+        },
+        {
+          "name_en": "Qalat",
+          "name_ps": "قلات"
+        },
+        {
+          "name_en": "Shah Joy",
+          "name_ps": "شاه‌جوی"
+        },
+        {
+          "name_en": "Shamulzayi",
+          "name_ps": "شملزیي"
+        },
+        {
+          "name_en": "Shinkay",
+          "name_ps": "شینکۍ"
+        },
+        {
+          "name_en": "Tarnak wa Jaldak",
+          "name_ps": "ترنک و جلدک"
+        }
+      ],
+      "major_cities_areas": [
+        "Qalat"
+      ]
+    }
+  ]
+}
