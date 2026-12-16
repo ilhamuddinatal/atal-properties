@@ -47,5 +47,5 @@ export function MapView({ locale, items, height = 420, onPick, pickCoords }: {
     return () => { cancelled = true; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [items.map((p) => p.id).join(","), locale, pickCoords?.join(",")]);
-  return <div ref={ref} style={{ height }} className="z-0 w-full overflow-hidden rounded-3xl ring-1 ring-slate-200" aria-label="Map" />;
+  return <div ref={ref} style={{ height }} className="z-0 w-full overflow-hidden rounded-3xl ring-1 ring-white/10" aria-label="Map" />;
 }

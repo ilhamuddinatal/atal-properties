@@ -6,6 +6,7 @@ import { Search, Home, Building, Castle, Store, Briefcase, LandPlot, Warehouse, 
 import { L, fetchBlog, fmtNum, recentIds } from "@/lib/platform";
 import { getSupabase } from "@/lib/supabase";
 import { Stars } from "./reviews";
+import { Particles } from "./effects";
 import type { BlogPost, Profile, Review } from "@/lib/types";
 
 function Counter({ value, locale }: { value: number; locale: Locale }) {
@@ -79,41 +80,45 @@ export function HomeClient({ locale }: { locale: Locale }) {
   const latest = (items ?? []).slice(0, 6);
   return (
     <>
-      <section className="relative overflow-hidden bg-gradient-to-b from-brand-700 via-brand-600 to-brand-500 text-white">
+      <section className="hero-anim relative overflow-hidden text-white">
         {slides.map((p, i) => (
           // eslint-disable-next-line @next/next/no-img-element
           <img key={p.id} src={p.images[0]} alt="" aria-hidden
-            className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${i === slide % Math.max(1, slides.length) ? "opacity-30" : "opacity-0"}`} />
+            className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${i === slide % Math.max(1, slides.length) ? "opacity-25" : "opacity-0"}`} />
         ))}
-        <div className="absolute inset-0 bg-gradient-to-b from-brand-900/60 via-brand-700/40 to-brand-600/70" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#05080f]/70 via-[#0a1836]/45 to-[#05080f]" />
+        <div aria-hidden className="orb -top-20 start-[8%] size-80 bg-blue-600/35" />
+        <div aria-hidden className="orb top-24 end-[4%] size-72 bg-cyan-400/25" style={{ animationDelay: "-4s" }} />
+        <div aria-hidden className="orb -bottom-24 start-[38%] size-64 bg-amber-500/20" style={{ animationDelay: "-8s" }} />
+        <Particles className="absolute inset-0 h-full w-full" />
         <div className="absolute inset-0 opacity-20 [background:radial-gradient(circle_at_20%_20%,white,transparent_35%),radial-gradient(circle_at_85%_10%,#f59e0b,transparent_30%)]" />
         <div className="relative mx-auto max-w-7xl px-4 pb-14 pt-12 sm:px-6 md:pt-20">
-          <h1 className="fade-up max-w-3xl text-4xl font-extrabold leading-tight sm:text-5xl">{t(locale, "tagline")}</h1>
-          <p className="mt-3 max-w-2xl text-lg text-brand-50">ATAL PROPERTIES — {locale === "ps" ? "په ټول افغانستان کې کور، اپارتمان، دوکان او ځمکه د کرایې او خرڅلاو لپاره." : "Houses, apartments, shops and land for rent and sale across Afghanistan."}</p>
-          <div className="mt-7 rounded-3xl bg-white p-3 shadow-2xl">
+          <h1 className="fade-up grad-text max-w-3xl text-4xl font-extrabold leading-tight sm:text-6xl">{t(locale, "tagline")}</h1>
+          <p className="mt-3 max-w-2xl text-lg text-sky-100/90">ATAL PROPERTIES — {locale === "ps" ? "په ټول افغانستان کې کور، اپارتمان، دوکان او ځمکه د کرایې او خرڅلاو لپاره." : "Houses, apartments, shops and land for rent and sale across Afghanistan."}</p>
+          <div className="glass-strong spotlight mt-7 rounded-3xl p-3">
             <div className="mb-3 grid grid-cols-3 gap-2" role="tablist" aria-label="Listing type">
               {[{ v: "", l: t(locale, "all") }, { v: "rent", l: t(locale, "rent") }, { v: "sale", l: t(locale, "sale") }].map((o) => (
-                <button key={o.v} onClick={() => setListing(o.v)} className={`min-h-12 rounded-2xl font-extrabold ${listing === o.v ? "bg-brand-600 text-white" : "bg-slate-100 text-slate-700"}`}>{o.l}</button>
+                <button key={o.v} onClick={() => setListing(o.v)} className={`min-h-12 rounded-2xl font-extrabold ${listing === o.v ? "btn-grad text-white" : "bg-white/[0.06] text-slate-200"}`}>{o.l}</button>
               ))}
             </div>
             <div className="grid gap-2 md:grid-cols-[1fr_240px_auto]">
-              <label className="flex min-h-14 items-center gap-2 rounded-2xl border border-slate-200 px-3">
+              <label className="flex min-h-14 items-center gap-2 rounded-2xl border border-white/10 px-3">
                 <Search className="shrink-0 text-slate-400" />
                 <input value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => e.key === "Enter" && go()}
-                  placeholder={t(locale, "searchPlaceholder")} className="min-w-0 flex-1 bg-transparent text-slate-900 outline-none" />
+                  placeholder={t(locale, "searchPlaceholder")} className="min-w-0 flex-1 bg-transparent text-white outline-none" />
               </label>
-              <select value={province} onChange={(e) => setProvince(e.target.value)} className="min-h-14 rounded-2xl border border-slate-200 px-3 font-semibold text-slate-800" aria-label={t(locale, "province")}>
+              <select value={province} onChange={(e) => setProvince(e.target.value)} className="min-h-14 rounded-2xl border border-white/10 px-3 font-semibold text-slate-100" aria-label={t(locale, "province")}>
                 <option value="">{t(locale, "allProvinces")}</option>
                 {provinces.map((p) => <option key={p.name_en} value={p.name_en}>{locale === "ps" ? p.name_ps : p.name_en}</option>)}
               </select>
-              <button onClick={go} className="flex min-h-14 items-center justify-center gap-2 rounded-2xl bg-accent-500 px-7 text-lg font-extrabold text-white shadow">
+              <button onClick={go} className="magnetic flex min-h-14 items-center justify-center gap-2 rounded-2xl btn-gold px-7 text-lg font-extrabold text-white">
                 <Search />{t(locale, "search")}
               </button>
             </div>
           </div>
           <div className="no-scrollbar mt-6 flex gap-3 overflow-x-auto pb-1">
             {cats.map(({ key, label, icon: Icon, href }) => (
-              <Link key={key} href={`/${locale}/${href}`} className="flex min-w-20 flex-col items-center gap-1.5 rounded-2xl bg-white/15 px-3 py-3 font-bold backdrop-blur transition hover:bg-white/25">
+              <Link key={key} href={`/${locale}/${href}`} className="spotlight flex min-w-20 flex-col items-center gap-1.5 rounded-2xl border border-white/10 bg-white/[0.06] px-3 py-3 font-bold backdrop-blur transition hover:-translate-y-1 hover:border-cyan-400/40 hover:bg-cyan-400/15 hover:text-cyan-200">
                 <Icon size={24} />{t(locale, label)}
               </Link>
             ))}
@@ -125,50 +130,59 @@ export function HomeClient({ locale }: { locale: Locale }) {
               { v: 403, l: L(locale, "ولسوالۍ", "Districts") },
               { v: (items ?? []).reduce((a, p) => a + p.views, 0), l: L(locale, "لیدونکي", "Views") },
             ].map((st) => (
-              <div key={st.l} className="rounded-3xl bg-white/15 px-3 py-4 backdrop-blur">
-                <dd className="text-3xl font-extrabold"><Counter value={st.v} locale={locale} /></dd>
-                <dt className="font-bold text-brand-50">{st.l}</dt>
+              <div key={st.l} className="spotlight rounded-3xl border border-white/10 bg-white/[0.05] px-3 py-4 backdrop-blur">
+                <dd className="grad-text text-3xl font-extrabold"><Counter value={st.v} locale={locale} /></dd>
+                <dt className="font-bold text-sky-100/90">{st.l}</dt>
               </div>
             ))}
           </dl>
         </div>
       </section>
 
+      <div aria-hidden className="relative overflow-hidden border-y border-cyan-400/15 bg-[#04060d]/80 py-3 [mask-image:linear-gradient(90deg,transparent,black_8%,black_92%,transparent)]">
+        <div className="marquee-track gap-8 pe-8">
+          {[0, 1].map((k) => (
+            <span key={k} className="flex shrink-0 items-center gap-8">
+              {provinces.map((p) => <span key={p.name_en} className="flex items-center gap-8 whitespace-nowrap font-extrabold text-slate-400">{locale === "ps" ? p.name_ps : p.name_en}<span className="text-cyan-400">◆</span></span>)}
+            </span>
+          ))}
+        </div>
+      </div>
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        {sample && items && <p className="mt-6 rounded-2xl bg-amber-50 px-4 py-3 font-semibold text-amber-900 ring-1 ring-amber-200">⚠️ {t(locale, "demoNote")}</p>}
+        {sample && items && <p className="mt-6 rounded-2xl bg-amber-500/10 px-4 py-3 font-semibold text-amber-200 ring-1 ring-amber-400/30">⚠️ {t(locale, "demoNote")}</p>}
         <section className="mt-10">
           <div className="mb-4 flex items-center justify-between gap-3">
-            <h2 className="text-2xl font-extrabold text-slate-900">{t(locale, "featured")}</h2>
-            <Link className="font-bold text-brand-700" href={`/${locale}/properties`}>{t(locale, "viewAll")}</Link>
+            <h2 className="text-2xl font-extrabold text-white">{t(locale, "featured")}</h2>
+            <Link className="font-bold text-cyan-300" href={`/${locale}/properties`}>{t(locale, "viewAll")}</Link>
           </div>
-          {!items ? <SkeletonCards /> : featured.length ? <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{featured.map((p) => <PropertyCard key={p.id} p={p} locale={locale} />)}</div> : <p className="rounded-3xl bg-white p-8 text-center font-semibold text-slate-500">{t(locale, "noResults")}</p>}
+          {!items ? <SkeletonCards /> : featured.length ? <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{featured.map((p) => <PropertyCard key={p.id} p={p} locale={locale} />)}</div> : <p className="rounded-3xl glass p-8 text-center font-semibold text-slate-400">{t(locale, "noResults")}</p>}
         </section>
         <section className="mt-12">
-          <h2 className="mb-4 text-2xl font-extrabold text-slate-900">{t(locale, "latest")}</h2>
+          <h2 className="mb-4 text-2xl font-extrabold text-white">{t(locale, "latest")}</h2>
           {!items ? <SkeletonCards /> : <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{latest.map((p) => <PropertyCard key={p.id} p={p} locale={locale} />)}</div>}
         </section>
 
-        <section className="mt-14 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200 sm:p-8">
+        <section className="mt-14 rounded-3xl glass p-6 shadow-lg shadow-black/30 ring-1 ring-white/10 sm:p-8">
           <h2 className="text-2xl font-extrabold">{t(locale, "howTitle")}</h2>
           <div className="mt-6 grid gap-6 md:grid-cols-3">
             {[{ icon: Search, h: t(locale, "how1"), d: t(locale, "how1d") }, { icon: MessageCircle, h: t(locale, "how2"), d: t(locale, "how2d") }, { icon: PlusCircle, h: t(locale, "how3"), d: t(locale, "how3d") }].map(({ icon: Icon, h, d }, i) => (
-              <div key={h} className="rounded-3xl bg-brand-50 p-5">
-                <span className="grid size-12 place-items-center rounded-2xl bg-brand-600 text-white"><Icon /></span>
-                <p className="mt-3 text-lg font-extrabold">{i + 1}. {h}</p><p className="mt-1 text-slate-600">{d}</p>
+              <div key={h} className="rounded-3xl bg-cyan-400/10 p-5">
+                <span className="grid size-12 place-items-center rounded-2xl btn-grad text-white"><Icon /></span>
+                <p className="mt-3 text-lg font-extrabold">{i + 1}. {h}</p><p className="mt-1 text-slate-300">{d}</p>
               </div>
             ))}
           </div>
-          <p className="mt-6 flex items-start gap-2 rounded-2xl bg-emerald-50 p-4 font-semibold text-emerald-900"><ShieldCheck className="mt-0.5 shrink-0" />{t(locale, "safety")}</p>
+          <p className="mt-6 flex items-start gap-2 rounded-2xl bg-emerald-500/10 p-4 font-semibold text-emerald-300"><ShieldCheck className="mt-0.5 shrink-0" />{t(locale, "safety")}</p>
         </section>
 
         <section className="mt-12">
-          <h2 className="mb-4 flex items-center gap-2 text-2xl font-extrabold"><MapPin className="text-brand-600" />{t(locale, "browseProvinces")}</h2>
+          <h2 className="mb-4 flex items-center gap-2 text-2xl font-extrabold"><MapPin className="text-cyan-400" />{t(locale, "browseProvinces")}</h2>
           <div className="flex flex-wrap gap-2">
             {provinces.map((p) => (
               <Link key={p.name_en} href={`/${locale}/properties?province=${encodeURIComponent(p.name_en)}`}
-                className="rounded-full bg-white px-4 py-2.5 font-bold text-slate-700 ring-1 ring-slate-200 transition hover:bg-brand-50 hover:text-brand-700">
+                className="rounded-full glass px-4 py-2.5 font-bold text-slate-200 ring-1 ring-white/10 transition hover:bg-cyan-400/10 hover:text-cyan-200">
                 {locale === "ps" ? p.name_ps : p.name_en}
-                <span className="ms-1.5 rounded-full bg-brand-50 px-2 py-0.5 text-xs font-extrabold text-brand-700">
+                <span className="ms-1.5 rounded-full bg-cyan-400/10 px-2 py-0.5 text-xs font-extrabold text-cyan-300">
                   {(items ?? []).filter((x) => x.province_en === p.name_en).length}</span>
               </Link>
             ))}
@@ -182,15 +196,15 @@ export function HomeClient({ locale }: { locale: Locale }) {
 
         {agents.length > 0 && <section className="mt-12">
           <div className="mb-4 flex items-center justify-between gap-3">
-            <h2 className="flex items-center gap-2 text-2xl font-extrabold"><Users className="text-brand-600" />{L(locale, "ځانګړي ایجنټان", "Featured agents")}</h2>
-            <Link className="font-bold text-brand-700" href={`/${locale}/agents`}>{t(locale, "viewAll")}</Link>
+            <h2 className="flex items-center gap-2 text-2xl font-extrabold"><Users className="text-cyan-400" />{L(locale, "ځانګړي ایجنټان", "Featured agents")}</h2>
+            <Link className="font-bold text-cyan-300" href={`/${locale}/agents`}>{t(locale, "viewAll")}</Link>
           </div>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {agents.map((a) => (
-              <Link key={a.id} href={`/${locale}/agents/${a.id}`} className="rounded-3xl bg-white p-5 ring-1 ring-slate-200 transition hover:shadow-lg">
+              <Link key={a.id} href={`/${locale}/agents/${a.id}`} className="rounded-3xl glass p-5 ring-1 ring-white/10 transition hover:shadow-lg">
                 <span className="grid size-14 place-items-center rounded-2xl bg-gradient-to-br from-brand-600 to-brand-900 text-xl font-extrabold text-white">{a.full_name.slice(0, 1)}</span>
-                <p className="mt-3 flex items-center gap-1.5 text-lg font-extrabold">{a.full_name}{a.verified && <BadgeCheck className="text-emerald-600" size={19} />}</p>
-                <p className="font-semibold text-slate-500">{a.agency_name || a.company_name || L(locale, "خپلواک ایجنټ", "Independent agent")}</p>
+                <p className="mt-3 flex items-center gap-1.5 text-lg font-extrabold">{a.full_name}{a.verified && <BadgeCheck className="text-emerald-300" size={19} />}</p>
+                <p className="font-semibold text-slate-400">{a.agency_name || a.company_name || L(locale, "خپلواک ایجنټ", "Independent agent")}</p>
               </Link>
             ))}
           </div>
@@ -200,9 +214,9 @@ export function HomeClient({ locale }: { locale: Locale }) {
           <h2 className="mb-4 flex items-center gap-2 text-2xl font-extrabold"><Star className="fill-amber-400 text-amber-400" />{L(locale, "د خلکو نظرونه", "What people say")}</h2>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {reviews.map((r) => (
-              <article key={r.id} className="rounded-3xl bg-white p-5 ring-1 ring-slate-200">
+              <article key={r.id} className="rounded-3xl glass p-5 ring-1 ring-white/10">
                 <Stars value={r.rating} />
-                <p className="mt-2 leading-7 text-slate-700">{locale === "ps" ? r.comment_ps || r.comment_en : r.comment_en || r.comment_ps}</p>
+                <p className="mt-2 leading-7 text-slate-200">{locale === "ps" ? r.comment_ps || r.comment_en : r.comment_en || r.comment_ps}</p>
               </article>
             ))}
           </div>
@@ -210,14 +224,14 @@ export function HomeClient({ locale }: { locale: Locale }) {
 
         {posts.length > 0 && <section className="mt-12">
           <div className="mb-4 flex items-center justify-between gap-3">
-            <h2 className="flex items-center gap-2 text-2xl font-extrabold"><Newspaper className="text-brand-600" />{L(locale, "مقالې او لارښوونې", "Articles & guides")}</h2>
-            <Link className="font-bold text-brand-700" href={`/${locale}/blog`}>{t(locale, "viewAll")}</Link>
+            <h2 className="flex items-center gap-2 text-2xl font-extrabold"><Newspaper className="text-cyan-400" />{L(locale, "مقالې او لارښوونې", "Articles & guides")}</h2>
+            <Link className="font-bold text-cyan-300" href={`/${locale}/blog`}>{t(locale, "viewAll")}</Link>
           </div>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {posts.map((p) => (
-              <Link key={p.id} href={`/${locale}/blog/${p.slug}`} className="rounded-3xl bg-white p-5 ring-1 ring-slate-200 transition hover:shadow-lg">
+              <Link key={p.id} href={`/${locale}/blog/${p.slug}`} className="rounded-3xl glass p-5 ring-1 ring-white/10 transition hover:shadow-lg">
                 <h3 className="text-lg font-extrabold leading-7">{locale === "ps" ? p.title_ps : p.title_en}</h3>
-                <p className="mt-1.5 line-clamp-2 font-semibold text-slate-600">{locale === "ps" ? p.excerpt_ps : p.excerpt_en}</p>
+                <p className="mt-1.5 line-clamp-2 font-semibold text-slate-300">{locale === "ps" ? p.excerpt_ps : p.excerpt_en}</p>
               </Link>
             ))}
           </div>
@@ -227,12 +241,12 @@ export function HomeClient({ locale }: { locale: Locale }) {
           <div className="grid items-center gap-6 md:grid-cols-[1fr_auto]">
             <div>
               <h2 className="text-2xl font-extrabold sm:text-3xl">{L(locale, "کور لرې؟ نن یې خپور کړه — وړیا!", "Have a property? Publish it today — free!")}</h2>
-              <p className="mt-2 font-semibold text-brand-100">{L(locale, "په څو دقیقو کې عکسونه واچوه، زرګونه خلک به یې وګوري. اپلیکیشن هم نصب کړه څو په موبایل کې ژر خلاص شي.", "Add photos in minutes and reach thousands. Install the app for quick access on your phone.")}</p>
+              <p className="mt-2 font-semibold text-sky-200/80">{L(locale, "په څو دقیقو کې عکسونه واچوه، زرګونه خلک به یې وګوري. اپلیکیشن هم نصب کړه څو په موبایل کې ژر خلاص شي.", "Add photos in minutes and reach thousands. Install the app for quick access on your phone.")}</p>
             </div>
             <div className="flex flex-wrap gap-2">
-              <Link href={`/${locale}/add`} className="flex min-h-14 items-center gap-2 rounded-full bg-accent-500 px-7 text-lg font-extrabold text-white shadow"><PlusCircle />{t(locale, "add")}</Link>
-              <Link href={`/${locale}/calculator`} className="flex min-h-14 items-center gap-2 rounded-full bg-white/15 px-6 font-extrabold backdrop-blur"><Calculator />{L(locale, "قسط حساب کړه", "Calculator")}</Link>
-              <span className="flex min-h-14 items-center gap-2 rounded-full bg-white/15 px-6 font-extrabold backdrop-blur"><Download />{t(locale, "install")}</span>
+              <Link href={`/${locale}/add`} className="flex min-h-14 items-center gap-2 rounded-full btn-gold px-7 text-lg font-extrabold text-white shadow"><PlusCircle />{t(locale, "add")}</Link>
+              <Link href={`/${locale}/calculator`} className="flex min-h-14 items-center gap-2 rounded-full bg-white/10 px-6 font-extrabold backdrop-blur"><Calculator />{L(locale, "قسط حساب کړه", "Calculator")}</Link>
+              <span className="flex min-h-14 items-center gap-2 rounded-full bg-white/10 px-6 font-extrabold backdrop-blur"><Download />{t(locale, "install")}</span>
             </div>
           </div>
         </section>

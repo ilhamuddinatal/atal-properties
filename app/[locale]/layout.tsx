@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { dirOf, isLocale } from "@/lib/i18n";
 import { AuthProvider } from "@/lib/store";
 import { Header, Footer, BottomNav, InstallBanner } from "@/components/chrome";
+import { Effects } from "@/components/effects";
 import type { Locale } from "@/lib/types";
 
 export function generateStaticParams() { return [{ locale: "ps" }, { locale: "en" }]; }
@@ -17,6 +18,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
       </head>
       <body>
         <AuthProvider>
+          <Effects />
           <Header locale={locale} />
           <main className="min-h-[70vh]">{children}</main>
           <Footer locale={locale} />

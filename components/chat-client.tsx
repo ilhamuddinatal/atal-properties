@@ -13,9 +13,9 @@ const QUICK_EN = ["Hello, is it still available?", "Is the price negotiable?", "
 
 function SetupNote({ locale }: { locale: Locale }) {
   return <div className="mx-auto max-w-2xl px-4 pt-14 text-center">
-    <MessageCircle className="mx-auto text-brand-600" size={48} />
+    <MessageCircle className="mx-auto text-cyan-400" size={48} />
     <p className="mt-4 text-xl font-extrabold">{L(locale, "پیغامونه ژر راځي", "Chat is coming soon")}</p>
-    <p className="mt-2 font-semibold text-slate-600">{L(locale, "دا برخه لا چمتو کېږي. اوس له خاوند سره په زنګ یا WhatsApp اړیکه ونیسه.", "This section is being set up. For now, contact owners by call or WhatsApp.")}</p>
+    <p className="mt-2 font-semibold text-slate-300">{L(locale, "دا برخه لا چمتو کېږي. اوس له خاوند سره په زنګ یا WhatsApp اړیکه ونیسه.", "This section is being set up. For now, contact owners by call or WhatsApp.")}</p>
   </div>;
 }
 
@@ -50,22 +50,22 @@ export function ChatList({ locale }: { locale: Locale }) {
   if (loading) return <p className="p-10 text-center font-bold">{L(locale, "بارېږي…", "Loading…")}</p>;
   if (!user) return <div className="mx-auto max-w-md px-4 pt-14 text-center">
     <p className="text-2xl font-extrabold">{L(locale, "پیغامونه", "Messages")}</p>
-    <Link href={`/${locale}/login`} className="mt-6 block min-h-14 rounded-full bg-brand-600 py-4 text-lg font-extrabold text-white">{L(locale, "ور ننوځه", "Login")}</Link></div>;
+    <Link href={`/${locale}/login`} className="mt-6 block min-h-14 rounded-full btn-grad py-4 text-lg font-extrabold text-white">{L(locale, "ور ننوځه", "Login")}</Link></div>;
   if (setup) return <SetupNote locale={locale} />;
   return (
     <div className="mx-auto max-w-3xl px-4 pt-6 sm:px-6">
-      <h1 className="flex items-center gap-2 text-3xl font-extrabold"><MessageCircle className="text-brand-600" />{L(locale, "پیغامونه", "Messages")}</h1>
+      <h1 className="flex items-center gap-2 text-3xl font-extrabold"><MessageCircle className="text-cyan-400" />{L(locale, "پیغامونه", "Messages")}</h1>
       <div className="mt-5 grid gap-3">
-        {convs === null ? <div className="h-24 animate-pulse rounded-3xl bg-white" />
-          : convs.length === 0 ? <p className="rounded-3xl bg-white p-10 text-center font-bold text-slate-600">{L(locale, "تر اوسه پیغام نشته. د ملک په پاڼه کې «پیغام ولېږه» کېکاږه.", "No messages yet. Tap “Send message” on a property page.")}</p>
+        {convs === null ? <div className="h-24 animate-pulse rounded-3xl glass" />
+          : convs.length === 0 ? <p className="rounded-3xl glass p-10 text-center font-bold text-slate-300">{L(locale, "تر اوسه پیغام نشته. د ملک په پاڼه کې «پیغام ولېږه» کېکاږه.", "No messages yet. Tap “Send message” on a property page.")}</p>
           : convs.map((c) => {
             const other = c.buyer_id === user.id ? c.owner_id : c.buyer_id;
-            return <Link key={c.id} href={`/${locale}/messages/${c.id}`} className="flex items-center gap-3 rounded-3xl bg-white p-4 ring-1 ring-slate-200 transition hover:shadow-md">
-              <span className="grid size-12 shrink-0 place-items-center rounded-full bg-brand-600 text-lg font-extrabold text-white">{(names[other] || "?").slice(0, 1)}</span>
+            return <Link key={c.id} href={`/${locale}/messages/${c.id}`} className="flex items-center gap-3 rounded-3xl glass p-4 ring-1 ring-white/10 transition hover:shadow-md">
+              <span className="grid size-12 shrink-0 place-items-center rounded-full btn-grad text-lg font-extrabold text-white">{(names[other] || "?").slice(0, 1)}</span>
               <span className="min-w-0 flex-1">
                 <span className="flex items-center justify-between gap-2"><b className="truncate">{names[other] || L(locale, "کاروونکی", "User")}</b>
                   <span className="shrink-0 text-xs font-bold text-slate-400">{c.last_at ? timeAgo(c.last_at, locale) : ""}</span></span>
-                <span className="block truncate text-sm font-semibold text-slate-500">{c.property_title || ""}{c.last_message ? ` — ${c.last_message}` : ""}</span>
+                <span className="block truncate text-sm font-semibold text-slate-400">{c.property_title || ""}{c.last_message ? ` — ${c.last_message}` : ""}</span>
               </span>
               {unread[c.id] > 0 && <span className="grid size-7 shrink-0 place-items-center rounded-full bg-red-600 text-sm font-extrabold text-white">{unread[c.id]}</span>}
             </Link>;
@@ -121,16 +121,16 @@ export function ChatThread({ locale, id }: { locale: Locale; id: string }) {
   return (
     <div className="mx-auto flex max-w-3xl flex-col px-4 pt-5 sm:px-6" style={{ minHeight: "calc(100dvh - 220px)" }}>
       <div className="flex items-center gap-3">
-        <Link href={`/${locale}/messages`} aria-label="Back" className="grid size-11 place-items-center rounded-full bg-white ring-1 ring-slate-200"><ArrowLeft className="rtl:rotate-180" /></Link>
+        <Link href={`/${locale}/messages`} aria-label="Back" className="grid size-11 place-items-center rounded-full glass ring-1 ring-white/10"><ArrowLeft className="rtl:rotate-180" /></Link>
         <div className="min-w-0"><h1 className="truncate text-xl font-extrabold">{conv?.property_title || L(locale, "پیغامونه", "Messages")}</h1>
-          {conv?.property_id && <Link className="text-sm font-bold text-brand-700" href={`/${locale}/properties/${conv.property_id}`}>{L(locale, "ملک وګوره", "View property")}</Link>}</div>
+          {conv?.property_id && <Link className="text-sm font-bold text-cyan-300" href={`/${locale}/properties/${conv.property_id}`}>{L(locale, "ملک وګوره", "View property")}</Link>}</div>
       </div>
-      <div className="mt-4 flex-1 space-y-2 overflow-y-auto rounded-3xl bg-white p-4 ring-1 ring-slate-200">
-        {msgs.length === 0 && <p className="py-8 text-center font-bold text-slate-500">{L(locale, "سلام ووایه او خبرې پیل کړه.", "Say hello and start the conversation.")}</p>}
+      <div className="mt-4 flex-1 space-y-2 overflow-y-auto rounded-3xl glass p-4 ring-1 ring-white/10">
+        {msgs.length === 0 && <p className="py-8 text-center font-bold text-slate-400">{L(locale, "سلام ووایه او خبرې پیل کړه.", "Say hello and start the conversation.")}</p>}
         {msgs.map((m) => (
           <div key={m.id} className={`flex ${m.sender_id === user.id ? "justify-end" : "justify-start"}`}>
-            <p className={`max-w-[80%] whitespace-pre-wrap break-words rounded-3xl px-4 py-2.5 font-semibold ${m.sender_id === user.id ? "rounded-ee-md bg-brand-600 text-white" : "rounded-es-md bg-slate-100 text-slate-800"}`}>
-              {m.body}<span className={`mt-1 block text-[11px] ${m.sender_id === user.id ? "text-brand-100" : "text-slate-400"}`}>{timeAgo(m.created_at, locale)}</span>
+            <p className={`max-w-[80%] whitespace-pre-wrap break-words rounded-3xl px-4 py-2.5 font-semibold ${m.sender_id === user.id ? "rounded-ee-md btn-grad text-white" : "rounded-es-md bg-white/[0.06] text-slate-100"}`}>
+              {m.body}<span className={`mt-1 block text-[11px] ${m.sender_id === user.id ? "text-sky-200/80" : "text-slate-400"}`}>{timeAgo(m.created_at, locale)}</span>
             </p>
           </div>
         ))}
@@ -138,14 +138,14 @@ export function ChatThread({ locale, id }: { locale: Locale; id: string }) {
       </div>
       <div className="no-scrollbar mt-3 flex gap-2 overflow-x-auto pb-1">
         {(locale === "ps" ? QUICK_PS : QUICK_EN).map((q) => (
-          <button key={q} onClick={() => void send(q)} className="min-h-11 shrink-0 rounded-full bg-brand-50 px-4 font-bold text-brand-800 ring-1 ring-brand-100">{q}</button>
+          <button key={q} onClick={() => void send(q)} className="min-h-11 shrink-0 rounded-full bg-cyan-400/10 px-4 font-bold text-cyan-200 ring-1 ring-cyan-400/25">{q}</button>
         ))}
       </div>
       <form className="mt-2 flex gap-2" onSubmit={(e) => { e.preventDefault(); void send(text); }}>
         <input value={text} onChange={(e) => setText(e.target.value)} placeholder={L(locale, "پیغام ولیکه…", "Write a message…")}
-          className="min-h-14 min-w-0 flex-1 rounded-full border border-slate-300 bg-white px-5 font-semibold outline-none focus:border-brand-600" />
+          className="min-h-14 min-w-0 flex-1 rounded-full border border-white/10 glass px-5 font-semibold outline-none focus:border-cyan-400" />
         <button disabled={busy || !text.trim()} aria-label={L(locale, "ولېږه", "Send")}
-          className="grid size-14 shrink-0 place-items-center rounded-full bg-brand-600 text-white disabled:opacity-40"><Send className="rtl:-scale-x-100" /></button>
+          className="grid size-14 shrink-0 place-items-center rounded-full btn-grad text-white disabled:opacity-40"><Send className="rtl:-scale-x-100" /></button>
       </form>
     </div>
   );

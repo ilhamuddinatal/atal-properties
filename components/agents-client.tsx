@@ -35,27 +35,27 @@ export function AgentsClient({ locale }: { locale: Locale }) {
   return (
     <div className="mx-auto max-w-7xl px-4 pt-6 sm:px-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="flex items-center gap-2 text-3xl font-extrabold"><Users className="text-brand-600" />{L(locale, "ایجنټان", "Agents")}</h1>
-        <Link href={`/${locale}/agents/join`} className="flex min-h-12 items-center rounded-full bg-brand-600 px-5 font-extrabold text-white">{L(locale, "ایجنټ شه", "Become an agent")}</Link>
+        <h1 className="flex items-center gap-2 text-3xl font-extrabold"><Users className="text-cyan-400" />{L(locale, "ایجنټان", "Agents")}</h1>
+        <Link href={`/${locale}/agents/join`} className="flex min-h-12 items-center rounded-full btn-grad px-5 font-extrabold text-white">{L(locale, "ایجنټ شه", "Become an agent")}</Link>
       </div>
-      <p className="mt-2 font-semibold text-slate-600">{L(locale, "باوري ایجنټان چې ستاسو په سیمه کې ملکونه لري.", "Trusted agents with properties in your area.")}</p>
+      <p className="mt-2 font-semibold text-slate-300">{L(locale, "باوري ایجنټان چې ستاسو په سیمه کې ملکونه لري.", "Trusted agents with properties in your area.")}</p>
       <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {agents === null ? [1, 2, 3].map((i) => <div key={i} className="h-44 animate-pulse rounded-3xl bg-white" />)
-          : agents.length === 0 ? <p className="rounded-3xl bg-white p-10 text-center font-bold text-slate-600 sm:col-span-2 lg:col-span-3">
+        {agents === null ? [1, 2, 3].map((i) => <div key={i} className="h-44 animate-pulse rounded-3xl glass" />)
+          : agents.length === 0 ? <p className="rounded-3xl glass p-10 text-center font-bold text-slate-300 sm:col-span-2 lg:col-span-3">
               {L(locale, "تر اوسه ایجنټ نشته. لومړی ایجنټ ته شه!", "No agents yet. Be the first agent!")}</p>
           : agents.map((a) => (
-            <Link key={a.id} href={`/${locale}/agents/${a.id}`} className="fade-up rounded-3xl bg-white p-5 ring-1 ring-slate-200 transition hover:shadow-lg">
+            <Link key={a.id} href={`/${locale}/agents/${a.id}`} className="fade-up rounded-3xl glass p-5 ring-1 ring-white/10 transition hover:shadow-lg">
               <div className="flex items-center gap-3">
                 <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-brand-600 to-brand-900 text-xl font-extrabold text-white">{a.full_name.slice(0, 1) || "A"}</span>
                 <div className="min-w-0">
-                  <p className="flex items-center gap-1.5 truncate text-lg font-extrabold">{a.full_name}{a.verified && <BadgeCheck className="shrink-0 text-emerald-600" size={19} />}</p>
-                  <p className="flex items-center gap-1 truncate font-semibold text-slate-500"><Building2 size={15} />{a.agency_name || a.company_name || L(locale, "خپلواک ایجنټ", "Independent agent")}</p>
+                  <p className="flex items-center gap-1.5 truncate text-lg font-extrabold">{a.full_name}{a.verified && <BadgeCheck className="shrink-0 text-emerald-300" size={19} />}</p>
+                  <p className="flex items-center gap-1 truncate font-semibold text-slate-400"><Building2 size={15} />{a.agency_name || a.company_name || L(locale, "خپلواک ایجنټ", "Independent agent")}</p>
                 </div>
               </div>
-              {ratings[a.id]?.count > 0 && <p className="mt-3 flex items-center gap-1 font-extrabold text-amber-600">
+              {ratings[a.id]?.count > 0 && <p className="mt-3 flex items-center gap-1 font-extrabold text-amber-200">
                 <Star size={17} className="fill-amber-400 text-amber-400" />{ratings[a.id].avg.toFixed(1)} ({ratings[a.id].count})</p>}
-              {(a.service_areas?.length ?? 0) > 0 && <p className="mt-2 flex items-center gap-1 truncate font-semibold text-slate-600">
-                <MapPin size={16} className="shrink-0 text-brand-600" />{a.service_areas!.join("، ")}</p>}
+              {(a.service_areas?.length ?? 0) > 0 && <p className="mt-2 flex items-center gap-1 truncate font-semibold text-slate-300">
+                <MapPin size={16} className="shrink-0 text-cyan-400" />{a.service_areas!.join("، ")}</p>}
             </Link>
           ))}
       </div>
@@ -79,31 +79,31 @@ export function AgentDetail({ locale, id }: { locale: Locale; id: string }) {
       setItems(all.filter((p) => p.owner_id === id));
     })();
   }, [id]);
-  if (agent === undefined) return <div className="mx-auto max-w-5xl px-4 pt-8"><div className="h-48 animate-pulse rounded-3xl bg-white" /></div>;
+  if (agent === undefined) return <div className="mx-auto max-w-5xl px-4 pt-8"><div className="h-48 animate-pulse rounded-3xl glass" /></div>;
   if (!agent) return <p className="p-14 text-center text-xl font-bold">{L(locale, "ایجنټ ونه موندل شو.", "Agent not found.")}</p>;
   const wa = `https://wa.me/${(agent.whatsapp || agent.phone || "").replace(/\D/g, "")}`;
   return (
     <div className="mx-auto max-w-6xl px-4 pt-6 sm:px-6">
       <section className="overflow-hidden rounded-3xl bg-gradient-to-br from-brand-700 to-brand-900 p-6 text-white sm:p-8">
         <div className="flex flex-wrap items-center gap-4">
-          <span className="grid size-20 place-items-center rounded-3xl bg-white/15 text-3xl font-extrabold backdrop-blur">{agent.full_name.slice(0, 1)}</span>
+          <span className="grid size-20 place-items-center rounded-3xl bg-white/10 text-3xl font-extrabold backdrop-blur">{agent.full_name.slice(0, 1)}</span>
           <div className="min-w-0 flex-1">
             <h1 className="flex items-center gap-2 text-3xl font-extrabold">{agent.full_name}{agent.verified && <BadgeCheck className="text-emerald-300" />}</h1>
-            <p className="font-semibold text-brand-100">{agent.agency_name || agent.company_name || L(locale, "خپلواک ایجنټ", "Independent agent")}
+            <p className="font-semibold text-sky-200/80">{agent.agency_name || agent.company_name || L(locale, "خپلواک ایجنټ", "Independent agent")}
               {agent.license_no ? ` · ${L(locale, "جواز", "License")}: ${agent.license_no}` : ""}</p>
-            {(agent.service_areas?.length ?? 0) > 0 && <p className="mt-1 flex items-center gap-1 font-semibold text-brand-100"><MapPin size={16} />{agent.service_areas!.join("، ")}</p>}
+            {(agent.service_areas?.length ?? 0) > 0 && <p className="mt-1 flex items-center gap-1 font-semibold text-sky-200/80"><MapPin size={16} />{agent.service_areas!.join("، ")}</p>}
           </div>
           <div className="flex gap-2">
-            {agent.phone && <a href={`tel:${agent.phone}`} className="flex min-h-12 items-center gap-2 rounded-full bg-white px-5 font-extrabold text-brand-800"><Phone size={18} />{L(locale, "زنګ", "Call")}</a>}
+            {agent.phone && <a href={`tel:${agent.phone}`} className="flex min-h-12 items-center gap-2 rounded-full glass px-5 font-extrabold text-cyan-200"><Phone size={18} />{L(locale, "زنګ", "Call")}</a>}
             {(agent.whatsapp || agent.phone) && <a href={wa} target="_blank" rel="noreferrer" className="flex min-h-12 items-center rounded-full bg-emerald-500 px-5 font-extrabold text-white">WhatsApp</a>}
           </div>
         </div>
-        {agent.bio && <p className="mt-4 max-w-3xl leading-8 text-brand-50">{agent.bio}</p>}
+        {agent.bio && <p className="mt-4 max-w-3xl leading-8 text-sky-100/90">{agent.bio}</p>}
       </section>
       <h2 className="mt-8 text-2xl font-extrabold">{L(locale, "د ایجنټ ملکونه", "Agent listings")} ({items.length})</h2>
       {items.length
         ? <div className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{items.map((p) => <PropertyCard key={p.id} p={p} locale={locale} />)}</div>
-        : <p className="mt-4 rounded-3xl bg-white p-10 text-center font-bold text-slate-600">{L(locale, "تر اوسه فعال ملک نشته.", "No active listings yet.")}</p>}
+        : <p className="mt-4 rounded-3xl glass p-10 text-center font-bold text-slate-300">{L(locale, "تر اوسه فعال ملک نشته.", "No active listings yet.")}</p>}
       <ReviewsSection locale={locale} targetId={agent.id} targetName={agent.full_name} />
     </div>
   );
@@ -115,7 +115,7 @@ export function BecomeAgent({ locale }: { locale: Locale }) {
   const [agency, setAgency] = useState(""); const [license, setLicense] = useState("");
   const [areas, setAreas] = useState(""); const [bio, setBio] = useState("");
   const [msg, setMsg] = useState(""); const [busy, setBusy] = useState(false);
-  const inputCls = "min-h-12 w-full min-w-0 rounded-2xl border border-slate-300 bg-white px-3 font-semibold";
+  const inputCls = "min-h-12 w-full min-w-0 rounded-2xl border border-white/10 glass px-3 font-semibold";
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     const sb = getSupabase(); if (!sb || !user) return;
@@ -131,18 +131,18 @@ export function BecomeAgent({ locale }: { locale: Locale }) {
   if (loading) return <p className="p-10 text-center font-bold">{L(locale, "بارېږي…", "Loading…")}</p>;
   if (!user) return <div className="mx-auto max-w-md px-4 pt-14 text-center">
     <p className="text-2xl font-extrabold">{L(locale, "ایجنټ شه", "Become an agent")}</p>
-    <Link href={`/${locale}/register`} className="mt-6 block min-h-14 rounded-full bg-brand-600 py-4 text-lg font-extrabold text-white">{L(locale, "اکاونټ جوړ کړه", "Create account")}</Link></div>;
+    <Link href={`/${locale}/register`} className="mt-6 block min-h-14 rounded-full btn-grad py-4 text-lg font-extrabold text-white">{L(locale, "اکاونټ جوړ کړه", "Create account")}</Link></div>;
   return (
     <div className="mx-auto max-w-2xl px-4 pt-6 sm:px-6">
       <h1 className="text-3xl font-extrabold">{L(locale, "ایجنټ شه", "Become an agent")}</h1>
-      <p className="mt-2 font-semibold text-slate-600">{L(locale, "خپل دفتر، سیمې او معلومات ولیکه. ستا پاڼه به په ایجنټانو کې ښکاره شي.", "Add your agency, areas and details. Your page will appear in the agents directory.")}</p>
-      <form onSubmit={submit} className="mt-6 grid gap-4 rounded-3xl bg-white p-6 ring-1 ring-slate-200">
+      <p className="mt-2 font-semibold text-slate-300">{L(locale, "خپل دفتر، سیمې او معلومات ولیکه. ستا پاڼه به په ایجنټانو کې ښکاره شي.", "Add your agency, areas and details. Your page will appear in the agents directory.")}</p>
+      <form onSubmit={submit} className="mt-6 grid gap-4 rounded-3xl glass p-6 ring-1 ring-white/10">
         <label className="font-bold">{L(locale, "د دفتر / شرکت نوم", "Agency / company name")}<input value={agency} onChange={(e) => setAgency(e.target.value)} className={inputCls} /></label>
         <label className="font-bold">{L(locale, "د جواز شمېره (که وي)", "License number (optional)")}<input value={license} onChange={(e) => setLicense(e.target.value)} dir="ltr" className={inputCls} /></label>
         <label className="font-bold">{L(locale, "د کار سیمې (په کاما جلا کړه)", "Service areas (comma separated)")}<input value={areas} onChange={(e) => setAreas(e.target.value)} className={inputCls} placeholder={L(locale, "کابل، خیرخانه، جلال اباد", "Kabul, Khair Khana, Jalalabad")} /></label>
-        <label className="font-bold">{L(locale, "ستا په اړه", "About you")}<textarea rows={4} value={bio} onChange={(e) => setBio(e.target.value)} className="w-full rounded-2xl border border-slate-300 p-3 font-semibold" /></label>
-        {msg && <p className="rounded-2xl bg-red-50 p-3 font-bold text-red-700">{msg}</p>}
-        <button disabled={busy} className="min-h-14 rounded-full bg-brand-600 text-lg font-extrabold text-white disabled:opacity-50">
+        <label className="font-bold">{L(locale, "ستا په اړه", "About you")}<textarea rows={4} value={bio} onChange={(e) => setBio(e.target.value)} className="w-full rounded-2xl border border-white/10 p-3 font-semibold" /></label>
+        {msg && <p className="rounded-2xl bg-red-500/10 p-3 font-bold text-red-300">{msg}</p>}
+        <button disabled={busy} className="min-h-14 rounded-full btn-grad text-lg font-extrabold text-white disabled:opacity-50">
           {busy ? L(locale, "بارېږي…", "Loading…") : L(locale, "ایجنټ شه", "Become an agent")}</button>
       </form>
     </div>

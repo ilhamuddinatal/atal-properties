@@ -6,14 +6,14 @@ import dynamic from "next/dynamic";
 import { Search, SlidersHorizontal, Map as MapIcon, LayoutGrid, BellPlus, GitCompareArrows } from "lucide-react";
 import { L, compareIds, saveSearch } from "@/lib/platform";
 import { useAuth } from "@/lib/store";
-const MapView = dynamic(() => import("./map-view").then((m) => m.MapView), { ssr: false, loading: () => <div className="h-[420px] animate-pulse rounded-3xl bg-white" /> });
+const MapView = dynamic(() => import("./map-view").then((m) => m.MapView), { ssr: false, loading: () => <div className="h-[420px] animate-pulse rounded-3xl glass" /> });
 import { t, type DictKey } from "@/lib/i18n";
 import { provinces, districtsOf } from "@/lib/locations";
 import { fetchProperties } from "@/lib/data";
 import { PropertyCard, SkeletonCards } from "./property-card";
 import { PROPERTY_TYPES, type Locale, type Property } from "@/lib/types";
 
-const inputCls = "min-h-12 w-full min-w-0 rounded-2xl border border-slate-300 bg-white px-3 font-semibold text-slate-800";
+const inputCls = "min-h-12 w-full min-w-0 rounded-2xl border border-white/10 glass px-3 font-semibold text-slate-100";
 export function ListingsClient({ locale }: { locale: Locale }) {
   const sp = useSearchParams();
   const [items, setItems] = useState<Property[] | null>(null); const [sample, setSample] = useState(false);
@@ -63,7 +63,7 @@ export function ListingsClient({ locale }: { locale: Locale }) {
     <div className="grid gap-3">
       <div className="grid grid-cols-3 gap-2">
         {[{ v: "", l: t(locale, "all") }, { v: "rent", l: t(locale, "rent") }, { v: "sale", l: t(locale, "sale") }].map((o) => (
-          <button key={o.v} onClick={() => setListing(o.v)} className={`min-h-12 rounded-2xl font-extrabold ${listing === o.v ? "bg-brand-600 text-white" : "bg-slate-100 text-slate-700"}`}>{o.l}</button>
+          <button key={o.v} onClick={() => setListing(o.v)} className={`min-h-12 rounded-2xl font-extrabold ${listing === o.v ? "btn-grad text-white" : "bg-white/[0.06] text-slate-200"}`}>{o.l}</button>
         ))}
       </div>
       <label className="font-bold">{t(locale, "propertyType")}
@@ -89,49 +89,49 @@ export function ListingsClient({ locale }: { locale: Locale }) {
       </div>
       <label className="flex min-h-12 items-center gap-3 font-bold"><input type="checkbox" checked={furnished} onChange={(e) => setFurnished(e.target.checked)} className="size-6 accent-blue-700" />{t(locale, "furnished")}</label>
       <label className="flex min-h-12 items-center gap-3 font-bold"><input type="checkbox" checked={verified} onChange={(e) => setVerified(e.target.checked)} className="size-6 accent-blue-700" />{t(locale, "verifiedOnly")}</label>
-      <button onClick={clear} className="min-h-12 rounded-2xl bg-slate-100 font-extrabold text-slate-700">{t(locale, "clear")}</button>
+      <button onClick={clear} className="min-h-12 rounded-2xl bg-white/[0.06] font-extrabold text-slate-200">{t(locale, "clear")}</button>
     </div>
   );
   return (
     <div className="mx-auto max-w-7xl px-4 pt-6 sm:px-6">
       <h1 className="text-3xl font-extrabold">{t(locale, "search")}</h1>
-      {sample && items && <p className="mt-3 rounded-2xl bg-amber-50 px-4 py-3 font-semibold text-amber-900 ring-1 ring-amber-200">⚠️ {t(locale, "demoNote")}</p>}
+      {sample && items && <p className="mt-3 rounded-2xl bg-amber-500/10 px-4 py-3 font-semibold text-amber-200 ring-1 ring-amber-400/30">⚠️ {t(locale, "demoNote")}</p>}
       <div className="mt-5 flex gap-2">
-        <label className="flex min-h-14 min-w-0 flex-1 items-center gap-2 rounded-2xl bg-white px-3 ring-1 ring-slate-300">
+        <label className="flex min-h-14 min-w-0 flex-1 items-center gap-2 rounded-2xl glass px-3 ring-1 ring-white/10">
           <Search className="shrink-0 text-slate-400" />
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t(locale, "searchPlaceholder")} className="min-w-0 flex-1 bg-transparent outline-none" />
         </label>
-        <button onClick={() => setOpen(!open)} className="flex min-h-14 items-center gap-2 rounded-2xl bg-brand-600 px-4 font-extrabold text-white lg:hidden">
+        <button onClick={() => setOpen(!open)} className="flex min-h-14 items-center gap-2 rounded-2xl btn-grad px-4 font-extrabold text-white lg:hidden">
           <SlidersHorizontal size={20} />{t(locale, "filters")}
         </button>
       </div>
       <div className="mt-6 grid items-start gap-6 lg:grid-cols-[300px_minmax(0,1fr)]">
-        <aside className={`${open ? "block" : "hidden"} rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200 lg:sticky lg:top-24 lg:block`}>
+        <aside className={`${open ? "block" : "hidden"} rounded-3xl glass p-5 shadow-lg shadow-black/30 ring-1 ring-white/10 lg:sticky lg:top-24 lg:block`}>
           <h2 className="mb-4 text-xl font-extrabold">{t(locale, "filters")}</h2>{filterBox}
         </aside>
         <section className="min-w-0">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-            <p className="font-bold text-slate-600">{items ? `${filtered.length} ${t(locale, "results")}` : t(locale, "loading")}</p>
+            <p className="font-bold text-slate-300">{items ? `${filtered.length} ${t(locale, "results")}` : t(locale, "loading")}</p>
             <span className="flex gap-2">
-              <button onClick={() => setView(view === "map" ? "list" : "map")} className="flex min-h-12 items-center gap-2 rounded-2xl bg-brand-600 px-4 font-extrabold text-white">
+              <button onClick={() => setView(view === "map" ? "list" : "map")} className="flex min-h-12 items-center gap-2 rounded-2xl btn-grad px-4 font-extrabold text-white">
                 {view === "map" ? <LayoutGrid size={18} /> : <MapIcon size={18} />}{view === "map" ? L(locale, "لیست", "List") : L(locale, "نقشه", "Map")}</button>
-              <button onClick={doSaveSearch} className="flex min-h-12 items-center gap-2 rounded-2xl bg-white px-4 font-extrabold text-brand-700 ring-1 ring-slate-300">
+              <button onClick={doSaveSearch} className="flex min-h-12 items-center gap-2 rounded-2xl glass px-4 font-extrabold text-cyan-300 ring-1 ring-white/10">
                 <BellPlus size={18} />{L(locale, "لټون Save کړه", "Save search")}</button>
             </span>
             <label className="flex items-center gap-2 font-bold">{t(locale, "sort")}
-              <select value={sort} onChange={(e) => setSort(e.target.value)} className="min-h-12 rounded-2xl border border-slate-300 bg-white px-3 font-semibold">
+              <select value={sort} onChange={(e) => setSort(e.target.value)} className="min-h-12 rounded-2xl border border-white/10 glass px-3 font-semibold">
                 <option value="newest">{t(locale, "newest")}</option><option value="priceLow">{t(locale, "priceLow")}</option>
                 <option value="priceHigh">{t(locale, "priceHigh")}</option><option value="mostViewed">{t(locale, "mostViewed")}</option>
               </select></label>
           </div>
-          {savedMsg && <p className="mb-4 rounded-2xl bg-emerald-50 p-3 font-bold text-emerald-900">{savedMsg}</p>}
+          {savedMsg && <p className="mb-4 rounded-2xl bg-emerald-500/10 p-3 font-bold text-emerald-300">{savedMsg}</p>}
           {view === "map" && items && filtered.length > 0 && <div className="mb-5"><MapView locale={locale} items={filtered.slice(0, 100)} height={480} /></div>}
           {!items ? <SkeletonCards /> : filtered.length === 0
-            ? <div className="rounded-3xl bg-white p-10 text-center"><p className="text-lg font-bold text-slate-600">{t(locale, "noResults")}</p>
-                <button onClick={clear} className="mt-4 min-h-12 rounded-full bg-brand-600 px-6 font-extrabold text-white">{t(locale, "clear")}</button></div>
+            ? <div className="rounded-3xl glass p-10 text-center"><p className="text-lg font-bold text-slate-300">{t(locale, "noResults")}</p>
+                <button onClick={clear} className="mt-4 min-h-12 rounded-full btn-grad px-6 font-extrabold text-white">{t(locale, "clear")}</button></div>
             : <>
                 <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">{filtered.slice(0, shown).map((p) => <PropertyCard key={p.id} p={p} locale={locale} />)}</div>
-                {shown < filtered.length && <button onClick={() => setShown(shown + 9)} className="mx-auto mt-8 block min-h-14 rounded-full bg-brand-600 px-8 text-lg font-extrabold text-white">{t(locale, "loadMore")}</button>}
+                {shown < filtered.length && <button onClick={() => setShown(shown + 9)} className="mx-auto mt-8 block min-h-14 rounded-full btn-grad px-8 text-lg font-extrabold text-white">{t(locale, "loadMore")}</button>}
               </>}
         </section>
       </div>

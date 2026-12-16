@@ -1,4 +1,4 @@
-const CACHE = "atal-properties-v3";
+const CACHE = "atal-properties-v4-dark";
 const SHELL = ["/ps", "/en", "/offline.html", "/manifest.webmanifest", "/app-icon/192", "/app-icon/512"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => Promise.allSettled(SHELL.map((u) => c.add(u)))).then(() => self.skipWaiting()));

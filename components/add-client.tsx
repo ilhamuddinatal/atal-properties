@@ -8,12 +8,12 @@ import { getSupabase, supabaseConfigured } from "@/lib/supabase";
 import { saveLocalListing } from "@/lib/data";
 import { L, compressImage } from "@/lib/platform";
 import dynamic from "next/dynamic";
-const MapView = dynamic(() => import("./map-view").then((m) => m.MapView), { ssr: false, loading: () => <div className="h-[300px] animate-pulse rounded-3xl bg-slate-100" /> });
+const MapView = dynamic(() => import("./map-view").then((m) => m.MapView), { ssr: false, loading: () => <div className="h-[300px] animate-pulse rounded-3xl bg-white/[0.06]" /> });
 import { useAuth } from "@/lib/store";
 import { PropertyCard } from "./property-card";
 import { FACILITIES, PROPERTY_TYPES, type Locale, type Property } from "@/lib/types";
 
-const inputCls = "min-h-12 w-full min-w-0 rounded-2xl border border-slate-300 bg-white px-3 font-semibold";
+const inputCls = "min-h-12 w-full min-w-0 rounded-2xl border border-white/10 glass px-3 font-semibold";
 interface Form { [key: string]: string | string[]; facilities: string[]; images: string[];
   listing_type: string; property_type: string; title_ps: string; title_en: string; description_ps: string; description_en: string;
   price: string; currency: string; rent_period: string; bedrooms: string; bathrooms: string; kitchens: string;
@@ -92,24 +92,24 @@ export function AddClient({ locale }: { locale: Locale }) {
   return (
     <div className="mx-auto max-w-3xl px-4 pt-6 sm:px-6">
       <h1 className="text-3xl font-extrabold">{t(locale, "add")}</h1>
-      {!user && <p className="mt-3 rounded-2xl bg-brand-50 p-4 font-semibold text-brand-900">
+      {!user && <p className="mt-3 rounded-2xl bg-cyan-400/10 p-4 font-semibold text-white">
         <Link className="font-extrabold underline" href={`/${locale}/login`}>{t(locale, "login")}</Link> — {locale === "ps" ? "د ملک خپرولو لپاره اکاونټ جوړ کړه، یا مسوده په دې موبایل کې Save کړه." : "Create an account to publish, or save a draft on this device."}</p>}
       <ol className="no-scrollbar mt-6 flex gap-2 overflow-x-auto pb-1">
         {steps.map((s, i) => (
-          <li key={s}><button onClick={() => setStep(i)} className={`flex min-h-12 items-center gap-2 whitespace-nowrap rounded-full px-4 font-extrabold ${i === step ? "bg-brand-600 text-white" : i < step ? "bg-emerald-100 text-emerald-800" : "bg-white text-slate-600 ring-1 ring-slate-200"}`}>
+          <li key={s}><button onClick={() => setStep(i)} className={`flex min-h-12 items-center gap-2 whitespace-nowrap rounded-full px-4 font-extrabold ${i === step ? "btn-grad text-white" : i < step ? "bg-emerald-500/15 text-emerald-300" : "glass text-slate-300 ring-1 ring-white/10"}`}>
             {i < step ? <Check size={17} /> : i + 1}. {s}</button></li>
         ))}
       </ol>
-      <section className="mt-5 rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200 sm:p-7">
+      <section className="mt-5 rounded-3xl glass p-5 shadow-lg shadow-black/30 ring-1 ring-white/10 sm:p-7">
         {step === 0 && <div className="grid gap-4">
           <div className="grid grid-cols-2 gap-2">
-            {(["rent", "sale"] as const).map((v) => <button key={v} onClick={() => set("listing_type", v)} className={`min-h-14 rounded-2xl text-lg font-extrabold ${f.listing_type === v ? "bg-brand-600 text-white" : "bg-slate-100"}`}>{t(locale, v)}</button>)}
+            {(["rent", "sale"] as const).map((v) => <button key={v} onClick={() => set("listing_type", v)} className={`min-h-14 rounded-2xl text-lg font-extrabold ${f.listing_type === v ? "btn-grad text-white" : "bg-white/[0.06]"}`}>{t(locale, v)}</button>)}
           </div>
           <label className="font-bold">{t(locale, "propertyType")}<select value={f.property_type} onChange={(e) => set("property_type", e.target.value)} className={inputCls}>{PROPERTY_TYPES.map((tp) => <option key={tp} value={tp}>{t(locale, tp as DictKey)}</option>)}</select></label>
           <label className="font-bold">{t(locale, "title")} (پښتو)<input value={f.title_ps} onChange={(e) => set("title_ps", e.target.value)} className={inputCls} placeholder="په خیرخانه کې ۴ کوټې کور" /></label>
           <label className="font-bold">{t(locale, "title")} (English)<input value={f.title_en} onChange={(e) => set("title_en", e.target.value)} className={inputCls} dir="ltr" /></label>
-          <label className="font-bold">{t(locale, "description")} (پښتو)<textarea rows={4} value={f.description_ps} onChange={(e) => set("description_ps", e.target.value)} className="w-full rounded-2xl border border-slate-300 p-3 font-semibold" /></label>
-          <label className="font-bold">{t(locale, "description")} (English)<textarea rows={3} value={f.description_en} onChange={(e) => set("description_en", e.target.value)} className="w-full rounded-2xl border border-slate-300 p-3 font-semibold" dir="ltr" /></label>
+          <label className="font-bold">{t(locale, "description")} (پښتو)<textarea rows={4} value={f.description_ps} onChange={(e) => set("description_ps", e.target.value)} className="w-full rounded-2xl border border-white/10 p-3 font-semibold" /></label>
+          <label className="font-bold">{t(locale, "description")} (English)<textarea rows={3} value={f.description_en} onChange={(e) => set("description_en", e.target.value)} className="w-full rounded-2xl border border-white/10 p-3 font-semibold" dir="ltr" /></label>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
             {num("price", t(locale, "price"))}
             <label className="font-bold">{t(locale, "currency")}<select value={f.currency} onChange={(e) => set("currency", e.target.value)} className={inputCls}><option value="AFN">AFN — افغانۍ</option><option value="USD">USD — $</option></select></label>
@@ -126,26 +126,26 @@ export function AddClient({ locale }: { locale: Locale }) {
           {FACILITIES.map((fac) => {
             const on = f.facilities.includes(fac);
             return <button key={fac} onClick={() => setF((p) => ({ ...p, facilities: on ? p.facilities.filter((x) => x !== fac) : [...p.facilities, fac] }))}
-              className={`flex min-h-14 items-center gap-2 rounded-2xl px-3 font-extrabold ${on ? "bg-brand-600 text-white" : "bg-slate-100 text-slate-700"}`}>{on && <Check size={18} />}{t(locale, fac as DictKey)}</button>;
+              className={`flex min-h-14 items-center gap-2 rounded-2xl px-3 font-extrabold ${on ? "btn-grad text-white" : "bg-white/[0.06] text-slate-200"}`}>{on && <Check size={18} />}{t(locale, fac as DictKey)}</button>;
           })}
         </div>}
         {step === 3 && <div className="grid gap-4">
-          <p className="font-semibold text-slate-600">{t(locale, "photoHelp")} · {t(locale, "cover")}{!supabaseConfigured && ` · ${t(locale, "demoAuth")}`}</p>
-          <label className="flex min-h-28 cursor-pointer flex-col items-center justify-center gap-2 rounded-3xl border-2 border-dashed border-brand-300 bg-brand-50 font-extrabold text-brand-800">
+          <p className="font-semibold text-slate-300">{t(locale, "photoHelp")} · {t(locale, "cover")}{!supabaseConfigured && ` · ${t(locale, "demoAuth")}`}</p>
+          <label className="flex min-h-28 cursor-pointer flex-col items-center justify-center gap-2 rounded-3xl border-2 border-dashed border-cyan-400/40 bg-cyan-400/10 font-extrabold text-cyan-200">
             <ImagePlus size={32} />{t(locale, "photos")}
             <input type="file" accept="image/*" multiple className="hidden" onChange={(e) => void onFiles(e.target.files)} />
           </label>
           <div className="flex gap-2">
             <input value={photoUrl} onChange={(e) => setPhotoUrl(e.target.value)} placeholder="https://…" dir="ltr" className={inputCls} />
-            <button onClick={() => { if (photoUrl) { setF((p) => ({ ...p, images: [...p.images, photoUrl] })); setPhotoUrl(""); } }} className="min-h-12 shrink-0 rounded-2xl bg-brand-600 px-4 font-extrabold text-white">{t(locale, "addPhotoUrl")}</button>
+            <button onClick={() => { if (photoUrl) { setF((p) => ({ ...p, images: [...p.images, photoUrl] })); setPhotoUrl(""); } }} className="min-h-12 shrink-0 rounded-2xl btn-grad px-4 font-extrabold text-white">{t(locale, "addPhotoUrl")}</button>
           </div>
           <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
             {f.images.map((src, i) => (
               <div key={src.slice(0, 40) + i} className="relative overflow-hidden rounded-2xl">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={src} alt="" className="aspect-square w-full object-cover" />
-                <button aria-label={t(locale, "delete")} onClick={() => setF((p) => ({ ...p, images: p.images.filter((_, j) => j !== i) }))} className="absolute end-1.5 top-1.5 grid size-10 place-items-center rounded-full bg-white/95 text-red-600 shadow"><Trash2 size={18} /></button>
-                {i === 0 && <span className="absolute bottom-1.5 start-1.5 rounded-full bg-brand-600 px-2 py-0.5 text-xs font-extrabold text-white">★</span>}
+                <button aria-label={t(locale, "delete")} onClick={() => setF((p) => ({ ...p, images: p.images.filter((_, j) => j !== i) }))} className="absolute end-1.5 top-1.5 grid size-10 place-items-center rounded-full bg-[#05080f]/80 backdrop-blur-xl text-red-300 shadow"><Trash2 size={18} /></button>
+                {i === 0 && <span className="absolute bottom-1.5 start-1.5 rounded-full btn-grad px-2 py-0.5 text-xs font-extrabold text-white">★</span>}
               </div>
             ))}
           </div>
@@ -169,8 +169,8 @@ export function AddClient({ locale }: { locale: Locale }) {
               <button type="button" onClick={() => navigator.geolocation?.getCurrentPosition(
                 (pos) => { set("latitude", pos.coords.latitude.toFixed(6)); set("longitude", pos.coords.longitude.toFixed(6)); },
                 () => setMsg(L(locale, "ځای ونه موندل شو. په نقشه کېکاږه.", "Location not found. Tap the map.")))}
-                className="min-h-12 rounded-full bg-brand-600 px-5 font-extrabold text-white">{L(locale, "زما اوسنی ځای", "Use my location")}</button>
-              {f.latitude && <span className="font-bold text-emerald-700" dir="ltr">📍 {f.latitude}, {f.longitude}</span>}
+                className="min-h-12 rounded-full btn-grad px-5 font-extrabold text-white">{L(locale, "زما اوسنی ځای", "Use my location")}</button>
+              {f.latitude && <span className="font-bold text-emerald-300" dir="ltr">📍 {f.latitude}, {f.longitude}</span>}
             </div>
           </div>
         </div>}
@@ -180,13 +180,13 @@ export function AddClient({ locale }: { locale: Locale }) {
           <label className="font-bold">WhatsApp<input value={f.contact_whatsapp} onChange={(e) => set("contact_whatsapp", e.target.value)} dir="ltr" inputMode="tel" className={inputCls} placeholder="+93…" /></label>
         </div>}
         {step === 6 && <div className="mx-auto max-w-sm"><PropertyCard p={toProperty("pending")} locale={locale} />
-          <p className="mt-4 rounded-2xl bg-brand-50 p-4 font-semibold text-brand-900">{locale === "ps" ? "له لېږلو وروسته به Admin ستاسو ملک وګوري. له تایید وروسته به خپور شي." : "After submitting, admin reviews your property. It is published after approval."}</p></div>}
-        {msg && <p className="mt-5 rounded-2xl bg-emerald-50 p-4 font-bold text-emerald-900">{msg}</p>}
+          <p className="mt-4 rounded-2xl bg-cyan-400/10 p-4 font-semibold text-white">{locale === "ps" ? "له لېږلو وروسته به Admin ستاسو ملک وګوري. له تایید وروسته به خپور شي." : "After submitting, admin reviews your property. It is published after approval."}</p></div>}
+        {msg && <p className="mt-5 rounded-2xl bg-emerald-500/10 p-4 font-bold text-emerald-300">{msg}</p>}
         <div className="mt-7 flex flex-wrap gap-2">
-          {step > 0 && <button onClick={() => setStep(step - 1)} className="min-h-14 rounded-full bg-slate-100 px-6 font-extrabold">{t(locale, "back")}</button>}
-          <button onClick={saveDraft} className="min-h-14 rounded-full bg-white px-6 font-extrabold text-brand-700 ring-2 ring-brand-600">{t(locale, "saveDraft")}</button>
+          {step > 0 && <button onClick={() => setStep(step - 1)} className="min-h-14 rounded-full bg-white/[0.06] px-6 font-extrabold">{t(locale, "back")}</button>}
+          <button onClick={saveDraft} className="min-h-14 rounded-full glass px-6 font-extrabold text-cyan-300 ring-2 ring-cyan-400/60">{t(locale, "saveDraft")}</button>
           {step < 6
-            ? <button onClick={() => { saveDraft(); setStep(step + 1); }} className="min-h-14 flex-1 rounded-full bg-brand-600 px-6 text-lg font-extrabold text-white">{t(locale, "next")}</button>
+            ? <button onClick={() => { saveDraft(); setStep(step + 1); }} className="min-h-14 flex-1 rounded-full btn-grad px-6 text-lg font-extrabold text-white">{t(locale, "next")}</button>
             : <button disabled={busy} onClick={submit} className="min-h-14 flex-1 rounded-full bg-emerald-600 px-6 text-lg font-extrabold text-white disabled:opacity-50">{busy ? t(locale, "loading") : t(locale, "submitReview")}</button>}
         </div>
       </section>

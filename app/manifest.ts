@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     short_name: "ATAL Properties",
     description: "Find Your Dream Property in Afghanistan",
     id: "/ps", start_url: "/ps", scope: "/", display: "standalone", orientation: "portrait",
-    background_color: "#ffffff", theme_color: "#1d4ed8", lang: "ps", dir: "rtl",
+    background_color: "#05080f", theme_color: "#05080f", lang: "ps", dir: "rtl",
     categories: ["real estate", "productivity"],
     icons: [
       { src: "/app-icon/192", sizes: "192x192", type: "image/png", purpose: "any" },

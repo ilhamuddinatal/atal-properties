@@ -8,11 +8,11 @@ import type { Locale } from "@/lib/types";
 function Shell({ locale, titlePs, titleEn, children }: { locale: Locale; titlePs: string; titleEn: string; children: React.ReactNode }) {
   return <div className="mx-auto max-w-3xl px-4 pt-8 sm:px-6">
     <h1 className="text-3xl font-extrabold sm:text-4xl">{L(locale, titlePs, titleEn)}</h1>
-    <div className="mt-6 grid gap-4 leading-8 text-slate-700">{children}</div>
+    <div className="mt-6 grid gap-4 leading-8 text-slate-200">{children}</div>
   </div>;
 }
 const Card = ({ title, children }: { title: string; children: React.ReactNode }) => (
-  <section className="rounded-3xl bg-white p-6 ring-1 ring-slate-200"><h2 className="text-xl font-extrabold text-slate-900">{title}</h2>
+  <section className="rounded-3xl glass p-6 ring-1 ring-white/10"><h2 className="text-xl font-extrabold text-white">{title}</h2>
     <div className="mt-2 grid gap-2 font-semibold">{children}</div></section>
 );
 
@@ -33,8 +33,8 @@ export function AboutPage({ locale }: { locale: Locale }) {
       <p>{L(locale, "الهام الدین اتل — د ATAL برانډ جوړوونکی (ATAL CODE ACADEMY، ATAL TECH، ATAL PROPERTIES).",
         "Ilhamuddin Atal — founder of the ATAL brand (ATAL CODE ACADEMY, ATAL TECH, ATAL PROPERTIES).")}</p>
       <p className="flex flex-wrap gap-2 pt-1">
-        <Link href={`/${locale}/properties`} className="flex min-h-12 items-center rounded-full bg-brand-600 px-6 font-extrabold text-white">{L(locale, "ملکونه وګوره", "Browse properties")}</Link>
-        <Link href={`/${locale}/add`} className="flex min-h-12 items-center rounded-full bg-white px-6 font-extrabold text-brand-700 ring-2 ring-brand-600">{L(locale, "ملک اضافه کړه", "Add property")}</Link>
+        <Link href={`/${locale}/properties`} className="flex min-h-12 items-center rounded-full btn-grad px-6 font-extrabold text-white">{L(locale, "ملکونه وګوره", "Browse properties")}</Link>
+        <Link href={`/${locale}/add`} className="flex min-h-12 items-center rounded-full glass px-6 font-extrabold text-cyan-300 ring-2 ring-cyan-400/60">{L(locale, "ملک اضافه کړه", "Add property")}</Link>
       </p>
     </Card>
   </Shell>;
@@ -45,9 +45,9 @@ export function ContactPage({ locale }: { locale: Locale }) {
     <Card title={L(locale, "موږ سره اړیکه ونیسه", "Get in touch")}>
       <a href="https://wa.me/93766448069" target="_blank" rel="noreferrer" className="flex min-h-14 items-center gap-3 rounded-2xl bg-emerald-600 px-5 text-lg font-extrabold text-white">
         <MessageCircle />WhatsApp · <span dir="ltr">+93 766 448 069</span></a>
-      <a href="tel:+93766448069" className="flex min-h-14 items-center gap-3 rounded-2xl bg-brand-600 px-5 text-lg font-extrabold text-white">
+      <a href="tel:+93766448069" className="flex min-h-14 items-center gap-3 rounded-2xl btn-grad px-5 text-lg font-extrabold text-white">
         <Phone />{L(locale, "زنګ ووهه", "Call us")} · <span dir="ltr">+93 766 448 069</span></a>
-      <a href="mailto:ilhamuddinatal@gmail.com" className="flex min-h-14 items-center gap-3 rounded-2xl bg-slate-100 px-5 text-lg font-extrabold text-slate-800">
+      <a href="mailto:ilhamuddinatal@gmail.com" className="flex min-h-14 items-center gap-3 rounded-2xl bg-white/[0.06] px-5 text-lg font-extrabold text-slate-100">
         <Mail /><span dir="ltr">ilhamuddinatal@gmail.com</span></a>
       <p>{L(locale, "د ځانګړي (Featured) اعلان، ایجنټ کېدو یا ستونزې لپاره په WhatsApp پیغام راولېږه.",
         "Message us on WhatsApp for featured listings, becoming an agent, or any problem.")}</p>
@@ -65,7 +65,7 @@ export function TermsPage({ locale }: { locale: Locale }) {
   ];
   return <Shell locale={locale} titlePs="شرایط" titleEn="Terms of use">
     <Card title={L(locale, "د کارولو شرایط", "Terms of use")}>
-      {items.map(([ps, en], i) => <p key={i} className="flex gap-2"><Check className="mt-1.5 shrink-0 text-brand-600" size={18} />{L(locale, ps, en)}</p>)}
+      {items.map(([ps, en], i) => <p key={i} className="flex gap-2"><Check className="mt-1.5 shrink-0 text-cyan-400" size={18} />{L(locale, ps, en)}</p>)}
     </Card>
   </Shell>;
 }
@@ -80,7 +80,7 @@ export function PrivacyPage({ locale }: { locale: Locale }) {
   ];
   return <Shell locale={locale} titlePs="محرمیت" titleEn="Privacy policy">
     <Card title={L(locale, "ستا معلومات څنګه ساتو", "How we protect your data")}>
-      {items.map(([ps, en], i) => <p key={i} className="flex gap-2"><ShieldCheck className="mt-1.5 shrink-0 text-emerald-600" size={18} />{L(locale, ps, en)}</p>)}
+      {items.map(([ps, en], i) => <p key={i} className="flex gap-2"><ShieldCheck className="mt-1.5 shrink-0 text-emerald-300" size={18} />{L(locale, ps, en)}</p>)}
     </Card>
   </Shell>;
 }
@@ -96,7 +96,7 @@ export function SafetyPage({ locale }: { locale: Locale }) {
   ];
   return <Shell locale={locale} titlePs="د خوندیتوب لارښوونې" titleEn="Safety tips">
     <Card title={L(locale, "ځان له درغلۍ وساته", "Protect yourself from scams")}>
-      {items.map(([ps, en], i) => <p key={i} className="flex gap-2"><ShieldCheck className="mt-1.5 shrink-0 text-emerald-600" size={18} />{L(locale, ps, en)}</p>)}
+      {items.map(([ps, en], i) => <p key={i} className="flex gap-2"><ShieldCheck className="mt-1.5 shrink-0 text-emerald-300" size={18} />{L(locale, ps, en)}</p>)}
     </Card>
   </Shell>;
 }
@@ -112,10 +112,10 @@ export function FaqPage({ locale }: { locale: Locale }) {
   const [open, setOpen] = useState(0);
   return <Shell locale={locale} titlePs="عامې پوښتنې" titleEn="FAQ">
     {faqs.map(([qps, aps, qen, aen], i) => (
-      <section key={i} className="overflow-hidden rounded-3xl bg-white ring-1 ring-slate-200">
+      <section key={i} className="overflow-hidden rounded-3xl glass ring-1 ring-white/10">
         <button onClick={() => setOpen(open === i ? -1 : i)} className="flex min-h-14 w-full items-center justify-between gap-3 p-5 text-start text-lg font-extrabold">
           {L(locale, qps, qen)}<ChevronDown className={`shrink-0 transition ${open === i ? "rotate-180" : ""}`} /></button>
-        {open === i && <p className="px-5 pb-5 font-semibold text-slate-600">{L(locale, aps, aen)}</p>}
+        {open === i && <p className="px-5 pb-5 font-semibold text-slate-300">{L(locale, aps, aen)}</p>}
       </section>
     ))}
   </Shell>;
@@ -123,22 +123,22 @@ export function FaqPage({ locale }: { locale: Locale }) {
 
 export function PricingPage({ locale }: { locale: Locale }) {
   const plans = [
-    { name: L(locale, "وړیا", "Free"), price: L(locale, "0 افغانۍ", "0 AFN"), color: "bg-white ring-slate-200",
+    { name: L(locale, "وړیا", "Free"), price: L(locale, "0 افغانۍ", "0 AFN"), color: "glass ring-white/10",
       features: [L(locale, "ملک اضافه کول", "Add properties"), L(locale, "عکسونه او تفصیل", "Photos & details"), L(locale, "زنګ او WhatsApp اړیکه", "Call & WhatsApp contact"), L(locale, "په لټون کې ښکارېدل", "Appear in search")] },
     { name: L(locale, "ځانګړی — ۷ ورځې", "Featured — 7 days"), price: L(locale, "۵۰۰ افغانۍ", "500 AFN"), color: "bg-gradient-to-br from-brand-600 to-brand-900 text-white", badge: true,
       features: [L(locale, "د لومړۍ پاڼې په سر کې", "Top of homepage"), L(locale, "ځانګړی نښان ★", "Featured badge ★"), L(locale, "په لټون کې لومړی", "First in search"), L(locale, "ډېر لیدونکي", "More views")] },
-    { name: L(locale, "ځانګړی — ۳۰ ورځې", "Featured — 30 days"), price: L(locale, "۱٬۵۰۰ افغانۍ", "1,500 AFN"), color: "bg-white ring-slate-200",
+    { name: L(locale, "ځانګړی — ۳۰ ورځې", "Featured — 30 days"), price: L(locale, "۱٬۵۰۰ افغانۍ", "1,500 AFN"), color: "glass ring-white/10",
       features: [L(locale, "د ۷ ورځو ټولې ګټې", "All 7-day benefits"), L(locale, "یوه میاشت په سر کې", "A full month on top"), L(locale, "د ایجنټانو لپاره غوره", "Best for agents")] },
   ];
   return (
     <div className="mx-auto max-w-6xl px-4 pt-8 sm:px-6">
       <h1 className="text-center text-3xl font-extrabold sm:text-4xl">{L(locale, "بیې او پلانونه", "Pricing & plans")}</h1>
-      <p className="mx-auto mt-2 max-w-2xl text-center font-semibold text-slate-600">
+      <p className="mx-auto mt-2 max-w-2xl text-center font-semibold text-slate-300">
         {L(locale, "ملک اضافه کول وړیا دي. ځانګړی اعلان ستا ملک د ټولو په سر کې راولي.", "Adding properties is free. Featured placement puts your property on top.")}</p>
       <div className="mt-8 grid gap-5 md:grid-cols-3">
         {plans.map((plan) => (
           <section key={plan.name} className={`relative rounded-3xl p-6 ring-1 ${plan.color}`}>
-            {plan.badge && <span className="absolute -top-3 start-6 flex items-center gap-1 rounded-full bg-amber-400 px-3 py-1 text-sm font-extrabold text-amber-950"><Star size={14} />{L(locale, "مشهور", "Popular")}</span>}
+            {plan.badge && <span className="absolute -top-3 start-6 flex items-center gap-1 rounded-full bg-amber-400 px-3 py-1 text-sm font-extrabold text-[#451a03]"><Star size={14} />{L(locale, "مشهور", "Popular")}</span>}
             <h2 className="text-xl font-extrabold">{plan.name}</h2>
             <p className="mt-2 text-3xl font-extrabold">{plan.price}</p>
             <ul className="mt-5 grid gap-2.5 font-semibold">
@@ -146,14 +146,14 @@ export function PricingPage({ locale }: { locale: Locale }) {
             </ul>
             <a href={`https://wa.me/93766448069?text=${encodeURIComponent(L(locale, `سلام، زه «${plan.name}» پلان غواړم.`, `Hello, I want the "${plan.name}" plan.`))}`}
               target="_blank" rel="noreferrer"
-              className={`mt-6 flex min-h-14 items-center justify-center rounded-full text-lg font-extrabold ${plan.badge ? "bg-white text-brand-800" : "bg-brand-600 text-white"}`}>
+              className={`mt-6 flex min-h-14 items-center justify-center rounded-full text-lg font-extrabold ${plan.badge ? "glass text-cyan-200" : "btn-grad text-white"}`}>
               {L(locale, "په WhatsApp واخله", "Order on WhatsApp")}</a>
           </section>
         ))}
       </div>
-      <section className="mt-8 rounded-3xl bg-white p-6 leading-8 ring-1 ring-slate-200">
+      <section className="mt-8 rounded-3xl glass p-6 leading-8 ring-1 ring-white/10">
         <h2 className="text-xl font-extrabold">{L(locale, "تادیه څنګه کېږي؟", "How to pay")}</h2>
-        <p className="mt-2 font-semibold text-slate-700">{L(locale,
+        <p className="mt-2 font-semibold text-slate-200">{L(locale,
           "په WhatsApp پیغام راولېږه، موږ به درته د HesabPay یا موبایل پیسو شمېره درکړو. له تادیې وروسته ستا ملک سمدلاسه ځانګړی کېږي. هېڅکله بل چا ته پیسې مه ورکوئ — یوازې رسمي شمېره وکاروئ.",
           "Message us on WhatsApp and we will send the HesabPay or mobile-money number. Your property becomes featured right after payment. Never pay anyone else — use only the official number.")}</p>
       </section>
